@@ -17,6 +17,9 @@ const c = require('./landing/content.js');
 const pkg = require('../package.json');
 
 const ROOT = path.join(__dirname, '..');
+// Asset URLs carry a hash of the file, so browsers fetch the new CSS/JS after a change.
+const assetHash = (rel) => require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex').slice(0, 8);
+const ASSET_V = { css: assetHash('css/landing.css'), js: assetHash('js/landing.js') };
 const SITE = 'https://orphe-oss.github.io/ORPHE-CORE.js/';
 const GH_TREE = `${c.links.github}/tree/main/examples/`;
 const GH_STARTER = `${c.links.github}/blob/main/starter-templates/`;
@@ -216,7 +219,7 @@ function build(v) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-  <link href="${v.prefix}css/landing.css" rel="stylesheet">
+  <link href="${v.prefix}css/landing.css?v=${ASSET_V.css}" rel="stylesheet">
   <script src="${v.prefix}js/site-analytics.js"></script>
 </head>
 
@@ -253,10 +256,9 @@ function build(v) {
         <img src="${local('examples/_thumbnails/super-hurdle.png')}" alt="${alt(c.hero.imageAlt)}">
         <span class="lp-hero-play">
           <span class="lp-play-btn" aria-hidden="true">${ICON.play}</span>
-          <span class="lp-hero-play-text"><span class="lp-badge">${c.hero.playBadge}</span><strong>${L(c.hero.playCta)}</strong></span>
+          <span class="lp-hero-play-text"><span class="lp-badge">${c.hero.playBadge}</span><strong>${L(c.hero.playCta)}</strong><span class="lp-hero-play-note">${L(c.hero.playNote)}</span></span>
         </span>
       </a>
-      <p class="lp-hero-note">${L(c.hero.playNote)}</p>
     </section>
 
     <section class="lp-toplinks" aria-label="Important links">
@@ -286,11 +288,11 @@ function build(v) {
             ${c.hardware.specs.map(([k, val, mono]) => `<div><dt>${L(k)}</dt><dd${mono ? ' class="lp-mono"' : ''}>${L(val)}</dd></div>`).join('\n            ')}
           </dl>
         </div>
+        <div class="lp-plate-buy">
+          <a class="lp-btn lp-btn-primary" href="${c.links.shop}" target="_blank" rel="noopener"${gc('click-link-buy-core', 'Hardware: Buy ORPHE CORE 3.0')}>${L(c.hardware.buy)}${ICON.arrow}</a>
+          <a class="lp-plate-link" href="${c.links.product}" target="_blank" rel="noopener">${L(c.hardware.product)}</a>
+        </div>
       </div>
-      <p class="lp-linkrow">
-        <a href="${c.links.shop}" target="_blank" rel="noopener"${gc('click-link-buy-core', 'Hardware: Buy ORPHE CORE 3.0')}>${L(c.hardware.buy)}</a>
-        <a href="${c.links.product}" target="_blank" rel="noopener">${L(c.hardware.product)}</a>
-      </p>
       <div class="lp-split" id="shoelace-mount">
         <img class="lp-photo" src="${local('images/shoelace-mount-on-shoe.webp')}" alt="${alt(c.hardware.mount.imageAlt)}" loading="lazy">
         <div class="lp-split-copy">
@@ -470,11 +472,11 @@ ${groupHead(tech)}
         </div>
         <div class="lp-grid lp-grid-l lp-grid-top">
           <article class="lp-card lp-card-l">
-            <a class="lp-card-media" href="${local('examples/WORKSHOP_07/')}" target="_blank"><img src="${local('examples/_thumbnails/workshop-07.png')}" alt="${alt(c.workshop.cards.material.alt)}" loading="lazy"></a>
-            <p class="lp-tag">${c.workshop.cards.material.tag}</p>
-            <h4>${c.workshop.cards.material.title}</h4>
-            <p class="lp-card-desc">${L(c.workshop.cards.material.body)}</p>
-            <p class="lp-card-links"><a class="lp-pill" href="${local('examples/WORKSHOP_07/')}" target="_blank">MATERIAL</a><a class="lp-textlink" href="${c.links.playlist}" target="_blank" rel="noopener">YOUTUBE</a></p>
+            <a class="lp-card-media lp-card-media-type" href="${c.links.tutorial}" target="_blank" aria-label="${c.workshop.cards.tutorial.title}"><span class="lp-type-big">STEP<br>BY STEP</span><span class="lp-mono">01 → 02 → 03 → …</span></a>
+            <p class="lp-tag">${c.workshop.cards.tutorial.tag}</p>
+            <h4>${c.workshop.cards.tutorial.title}</h4>
+            <p class="lp-card-desc">${L(c.workshop.cards.tutorial.body)}</p>
+            <p class="lp-card-links"><a class="lp-pill" href="${c.links.tutorial}" target="_blank">TUTORIAL</a></p>
           </article>
           <article class="lp-card lp-card-l">
             <a class="lp-card-media lp-card-media-tmu" href="${local('ws/tmu2025/')}" target="_blank"><img src="${local('examples/_thumbnails/ws-tmu2025.png')}" alt="${alt(c.workshop.cards.gallery.alt)}" loading="lazy"></a>
@@ -482,13 +484,6 @@ ${groupHead(tech)}
             <h4>${c.workshop.cards.gallery.title}</h4>
             <p class="lp-card-desc">${L(c.workshop.cards.gallery.body)}</p>
             <p class="lp-card-links"><a class="lp-pill" href="${local('ws/tmu2025/')}" target="_blank">GALLERY</a></p>
-          </article>
-          <article class="lp-card lp-card-l">
-            <a class="lp-card-media lp-card-media-type" href="${c.links.tutorial}" target="_blank" aria-label="${c.workshop.cards.tutorial.title}"><span class="lp-type-big">STEP<br>BY STEP</span><span class="lp-mono">01 → 02 → 03 → …</span></a>
-            <p class="lp-tag">${c.workshop.cards.tutorial.tag}</p>
-            <h4>${c.workshop.cards.tutorial.title}</h4>
-            <p class="lp-card-desc">${L(c.workshop.cards.tutorial.body)}</p>
-            <p class="lp-card-links"><a class="lp-pill" href="${c.links.tutorial}" target="_blank">TUTORIAL</a></p>
           </article>
         </div>
       </div>
@@ -533,7 +528,7 @@ ${groupHead(tech)}
     <p>&copy; 2022 Tetsuaki BABA</p>
   </footer>
 
-  <script src="${v.prefix}js/landing.js"></script>
+  <script src="${v.prefix}js/landing.js?v=${ASSET_V.js}"></script>
 </body>
 
 </html>

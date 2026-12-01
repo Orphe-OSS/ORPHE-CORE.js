@@ -98,7 +98,7 @@ html[data-lang="en"] .lp-hero h1 { font-size: clamp(38px, 4.9vw, 72px); line-hei
 .lp-hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .lp-hero-tags span { padding: 8px 14px 6px; border: 1px solid var(--line-2); border-radius: 999px; font-family: var(--display); font-size: 16px; letter-spacing: 0.16em; line-height: 1; }
 .lp-hero-meta { font-size: 13px; letter-spacing: 0.04em; color: var(--mute); }
-.lp-hero-media { position: relative; grid-row: 1 / span 2; grid-column: 2; min-height: 360px; overflow: hidden; }
+.lp-hero-media { position: relative; grid-column: 2; min-height: 360px; overflow: hidden; }
 .lp-hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; transition: transform 0.6s ease; }
 .lp-hero-media:hover img { transform: scale(1.03); }
 .lp-hero-media::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 42%; background: linear-gradient(90deg, var(--bg), rgba(4, 6, 15, 0)); }
@@ -106,7 +106,7 @@ html[data-lang="en"] .lp-hero h1 { font-size: clamp(38px, 4.9vw, 72px); line-hei
 .lp-hero-play { position: absolute; z-index: 2; left: clamp(20px, 4vw, 56px); right: 24px; bottom: clamp(20px, 3vw, 40px); display: flex; align-items: center; gap: 18px; color: var(--ink); }
 .lp-hero-play-text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .lp-hero-play-text strong { font-size: clamp(18px, 1.8vw, 24px); font-weight: 900; line-height: 1.35; }
-.lp-hero-note { grid-column: 1; padding: 0 28px clamp(40px, 5vw, 64px) clamp(20px, 5.6vw, 80px); max-width: 640px; font-size: 13px; line-height: 1.8; color: var(--mute); }
+.lp-hero-play-note { max-width: 34em; font-size: 13px; line-height: 1.7; color: var(--soft); }
 
 /* Link bar and stats */
 .lp-toplinks, .lp-stats { display: grid; gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
@@ -154,7 +154,7 @@ html[data-lang="en"] .lp-hero h1 { font-size: clamp(38px, 4.9vw, 72px); line-hei
 .lp-copy:hover { color: var(--lime); }
 
 /* Hardware */
-.lp-plate { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px; padding: clamp(24px, 4vw, 48px); border-radius: 20px; background: #eef1f6; color: #0b1020; }
+.lp-plate { --plate-pad: clamp(24px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px; padding: var(--plate-pad); border-radius: 20px; background: #eef1f6; color: #0b1020; }
 .lp-device { flex: none; display: flex; flex-direction: column; gap: 8px; }
 .lp-device-row { display: flex; align-items: center; gap: 12px; }
 .lp-device-photo { position: relative; width: 190px; height: 276px; overflow: hidden; }
@@ -170,6 +170,11 @@ figcaption.lp-dim-label { width: 190px; text-align: center; }
 .lp-specs dl > div:last-child { border-bottom: 1px solid #b9c0cc; }
 .lp-specs dt { color: #4a5468; }
 .lp-specs dd.lp-mono { font-size: 14px; }
+/* Buying sits in its own band at the bottom of the plate, apart from the spec table. */
+.lp-plate-buy { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin: 0 calc(-1 * var(--plate-pad)) calc(-1 * var(--plate-pad)); padding: 24px var(--plate-pad); border-top: 1px solid #c9d0db; border-radius: 0 0 20px 20px; background: #e2e7ef; }
+.lp-plate-buy .lp-btn-primary { color: #0b1020; }
+.lp-plate-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: #0b1020; text-decoration: underline; text-underline-offset: 4px; }
+.lp-plate-link:hover { color: #2a5bd7; }
 
 .lp-split { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 56px; }
 .lp-split > * { flex: 1 1 380px; min-width: 0; }
@@ -323,10 +328,16 @@ figure.lp-panel figcaption { padding: 10px 20px; border-top: 1px solid var(--lin
   .lp-hero-copy { padding-right: clamp(20px, 5.6vw, 80px); }
   .lp-hero-media { grid-row: auto; grid-column: 1; aspect-ratio: 16 / 10; min-height: 0; }
   .lp-hero-media::before { display: none; }
-  .lp-hero-note { order: 3; padding-top: 16px; }
   .lp-nav nav { order: 3; flex: 1 1 100%; gap: 0 20px; }
 }
 
+/* Phones: the image is short, so the play text sits under it instead of on top. */
+@media (max-width: 640px) {
+  .lp-hero-media { aspect-ratio: auto; display: flex; flex-direction: column; }
+  .lp-hero-media img { position: relative; inset: auto; height: auto; aspect-ratio: 16 / 10; }
+  .lp-hero-media::after { display: none; }
+  .lp-hero-play { position: relative; left: auto; right: auto; bottom: auto; align-items: flex-start; padding: 20px clamp(20px, 5.6vw, 80px) 32px; }
+}
 @media (max-width: 520px) {
   .lp-device-photo { width: 150px; height: 216px; }
   .lp-device-photo img { left: -145px; top: -106px; width: 440px; height: 440px; }

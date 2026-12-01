@@ -68,7 +68,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-  <link href="../css/landing.css" rel="stylesheet">
+  <link href="../css/landing.css?v=ba5bf3d8" rel="stylesheet">
   <script src="../js/site-analytics.js"></script>
 </head>
 
@@ -105,10 +105,9 @@
         <img src="../examples/_thumbnails/super-hurdle.png" alt="SUPER VIRTUAL HURDLE のプレイ画面。夜のスタジアムでハードルを跳ぶランナー">
         <span class="lp-hero-play">
           <span class="lp-play-btn" aria-hidden="true"><svg class="lp-icon lp-icon-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-          <span class="lp-hero-play-text"><span class="lp-badge">PLAY NOW</span><strong><span class="ja" lang="ja">SUPER VIRTUAL HURDLE を今すぐ遊ぶ</span><span class="en" lang="en">Play SUPER VIRTUAL HURDLE now</span></strong></span>
+          <span class="lp-hero-play-text"><span class="lp-badge">PLAY NOW</span><strong><span class="ja" lang="ja">SUPER VIRTUAL HURDLE を今すぐ遊ぶ</span><span class="en" lang="en">Play SUPER VIRTUAL HURDLE now</span></strong><span class="lp-hero-play-note"><span class="ja" lang="ja">このゲームは ORPHE-CORE.js で作成されています。CORE がなくても、キーボードで遊ぶことが可能です。</span><span class="en" lang="en">This game is built with ORPHE-CORE.js too. No CORE? Play with the keyboard: hold ← to accelerate, → to jump.</span></span></span>
         </span>
       </a>
-      <p class="lp-hero-note"><span class="ja" lang="ja">このゲームは ORPHE-CORE.js で作成されています。CORE がなくても、キーボードで遊ぶことが可能です。</span><span class="en" lang="en">This game is built with ORPHE-CORE.js too. No CORE? Play with the keyboard: hold ← to accelerate, → to jump.</span></p>
     </section>
 
     <section class="lp-toplinks" aria-label="Important links">
@@ -165,11 +164,11 @@
             <div><dt><span class="ja" lang="ja">同梱品</span><span class="en" lang="en">In the box</span></dt><dd><span class="ja" lang="ja">本体、シューレースマウント、充電用 USB ケーブル</span><span class="en" lang="en">Sensor, shoelace mount, USB charging cable</span></dd></div>
           </dl>
         </div>
+        <div class="lp-plate-buy">
+          <a class="lp-btn lp-btn-primary" href="https://shop.orphe.io/products/orphe-core-3-0" target="_blank" rel="noopener" data-goatcounter-click="click-link-buy-core" data-goatcounter-title="Hardware: Buy ORPHE CORE 3.0"><span class="ja" lang="ja">ショップで ORPHE CORE 3.0 を購入</span><span class="en" lang="en">Buy ORPHE CORE 3.0 at the shop</span><svg class="lp-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="lp-plate-link" href="https://orphe.io/core" target="_blank" rel="noopener"><span class="ja" lang="ja">製品の詳細</span><span class="en" lang="en">Product details</span></a>
+        </div>
       </div>
-      <p class="lp-linkrow">
-        <a href="https://shop.orphe.io/products/orphe-core-3-0" target="_blank" rel="noopener" data-goatcounter-click="click-link-buy-core" data-goatcounter-title="Hardware: Buy ORPHE CORE 3.0"><span class="ja" lang="ja">ショップで ORPHE CORE 3.0 を購入</span><span class="en" lang="en">Buy ORPHE CORE 3.0 at the shop</span></a>
-        <a href="https://orphe.io/core" target="_blank" rel="noopener"><span class="ja" lang="ja">ORPHE CORE 3.0 の製品ページ</span><span class="en" lang="en">ORPHE CORE 3.0 product page</span></a>
-      </p>
       <div class="lp-split" id="shoelace-mount">
         <img class="lp-photo" src="../images/shoelace-mount-on-shoe.webp" alt="シューレースマウントで靴ひもに取り付けた ORPHE CORE" loading="lazy">
         <div class="lp-split-copy">
@@ -745,11 +744,11 @@ core.gotConvertedAcc = <span class="k">function</span> (acc) {
         </div>
         <div class="lp-grid lp-grid-l lp-grid-top">
           <article class="lp-card lp-card-l">
-            <a class="lp-card-media" href="../examples/WORKSHOP_07/" target="_blank"><img src="../examples/_thumbnails/workshop-07.png" alt="DFT Workshop：センサーデータを周波数解析で学ぶ" loading="lazy"></a>
-            <p class="lp-tag">WORKSHOP · DFT / FFT</p>
-            <h4>ORPHE CORE WS #7 / #8</h4>
-            <p class="lp-card-desc"><span class="ja" lang="ja">YouTube の ORPHE CORE WS で扱った、フーリエ解析・DFT/FFT の教材です。</span><span class="en" lang="en">Materials on Fourier analysis and DFT/FFT covered in the ORPHE CORE WS on YouTube.</span></p>
-            <p class="lp-card-links"><a class="lp-pill" href="../examples/WORKSHOP_07/" target="_blank">MATERIAL</a><a class="lp-textlink" href="https://www.youtube.com/playlist?list=PLP_ql9XSx6s2Dex83_jkLLz28Mw2X9P_2" target="_blank" rel="noopener">YOUTUBE</a></p>
+            <a class="lp-card-media lp-card-media-type" href="https://orphe-oss.github.io/ORPHE-CORE.js/tutorial" target="_blank" aria-label="ORPHE-CORE.js Tutorial"><span class="lp-type-big">STEP<br>BY STEP</span><span class="lp-mono">01 → 02 → 03 → …</span></a>
+            <p class="lp-tag">TUTORIAL</p>
+            <h4>ORPHE-CORE.js Tutorial</h4>
+            <p class="lp-card-desc"><span class="ja" lang="ja">手順を追って学習できる Tutorial ページを公開しています。</span><span class="en" lang="en">A step-by-step tutorial page is available. Enjoy!</span></p>
+            <p class="lp-card-links"><a class="lp-pill" href="https://orphe-oss.github.io/ORPHE-CORE.js/tutorial" target="_blank">TUTORIAL</a></p>
           </article>
           <article class="lp-card lp-card-l">
             <a class="lp-card-media lp-card-media-tmu" href="../ws/tmu2025/" target="_blank"><img src="../examples/_thumbnails/ws-tmu2025.png" alt="ORPHE-CORE.js Workshop in SHIBUYA の会場。講師の話を聞く参加者たち" loading="lazy"></a>
@@ -757,13 +756,6 @@ core.gotConvertedAcc = <span class="k">function</span> (acc) {
             <h4>TMU 2025 Workshop Gallery</h4>
             <p class="lp-card-desc"><span class="ja" lang="ja">東京都立大学での授業・ワークショップ成果をまとめたギャラリーです。学生が作った作品を見られます。</span><span class="en" lang="en">A gallery of results from classes and workshops at Tokyo Metropolitan University. See what the students built.</span></p>
             <p class="lp-card-links"><a class="lp-pill" href="../ws/tmu2025/" target="_blank">GALLERY</a></p>
-          </article>
-          <article class="lp-card lp-card-l">
-            <a class="lp-card-media lp-card-media-type" href="https://orphe-oss.github.io/ORPHE-CORE.js/tutorial" target="_blank" aria-label="ORPHE-CORE.js Tutorial"><span class="lp-type-big">STEP<br>BY STEP</span><span class="lp-mono">01 → 02 → 03 → …</span></a>
-            <p class="lp-tag">TUTORIAL</p>
-            <h4>ORPHE-CORE.js Tutorial</h4>
-            <p class="lp-card-desc"><span class="ja" lang="ja">手順を追って学習できる Tutorial ページを公開しています。</span><span class="en" lang="en">A step-by-step tutorial page is available. Enjoy!</span></p>
-            <p class="lp-card-links"><a class="lp-pill" href="https://orphe-oss.github.io/ORPHE-CORE.js/tutorial" target="_blank">TUTORIAL</a></p>
           </article>
         </div>
       </div>
@@ -813,7 +805,7 @@ core.gotConvertedAcc = <span class="k">function</span> (acc) {
     <p>&copy; 2022 Tetsuaki BABA</p>
   </footer>
 
-  <script src="../js/landing.js"></script>
+  <script src="../js/landing.js?v=6ad83791"></script>
 </body>
 
 </html>

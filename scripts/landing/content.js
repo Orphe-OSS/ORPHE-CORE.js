@@ -93,7 +93,7 @@ const hardware = {
     [t('同梱品', 'In the box'), t('本体、シューレースマウント、充電用 USB ケーブル', 'Sensor, shoelace mount, USB charging cable')],
   ],
   buy: t('ショップで ORPHE CORE 3.0 を購入', 'Buy ORPHE CORE 3.0 at the shop'),
-  product: t('ORPHE CORE 3.0 の製品ページ', 'ORPHE CORE 3.0 product page'),
+  product: t('製品の詳細', 'Product details'),
   mount: {
     eyebrow: 'SHOELACE MOUNT',
     title: t('手持ちのシューズに、<br>取り付ける。', 'Mount it correctly<br>on the shoes you own.'),
@@ -408,12 +408,6 @@ const workshop = {
   ],
   ytList: YT_LIST,
   cards: {
-    material: {
-      tag: 'WORKSHOP · DFT / FFT',
-      title: 'ORPHE CORE WS #7 / #8',
-      body: t('YouTube の ORPHE CORE WS で扱った、フーリエ解析・DFT/FFT の教材です。', 'Materials on Fourier analysis and DFT/FFT covered in the ORPHE CORE WS on YouTube.'),
-      alt: t('DFT Workshop：センサーデータを周波数解析で学ぶ', 'DFT Workshop: learning frequency analysis with sensor data'),
-    },
     gallery: {
       tag: 'EDUCATION · STUDENT WORKS',
       title: 'TMU 2025 Workshop Gallery',

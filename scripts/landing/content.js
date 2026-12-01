@@ -98,11 +98,11 @@ const hardware = {
     eyebrow: 'SHOELACE MOUNT',
     title: t('手持ちのシューズに、<br>取り付ける。', 'Mount it correctly<br>on the shoes you own.'),
     body: t(
-      'ORPHE Official Store で購入できるシューレースマウントを使うと、ORPHE CORE 2.0 / 3.0 を靴ひものある手持ちのシューズに取り付けられます。足の甲に固定して使います。向き、取り付け手順、左右の確認はガイドにまとめています。',
-      'With the shoelace mount from the ORPHE Official Store, you can attach ORPHE CORE 2.0 / 3.0 to any laced shoes you already own. It sits on the instep. Orientation, mounting steps and left/right checks are covered in the guide.'
+      'ORPHE Official Store で購入できるシューレースマウントを使うと、ORPHE CORE 2.0 / 3.0 を靴ひものある手持ちのシューズに取り付けられます。足の甲に固定して使います。向き、取り付け手順、左右の確認は{guide}にまとめています。',
+      'With the shoelace mount from the ORPHE Official Store, you can attach ORPHE CORE 2.0 / 3.0 to any laced shoes you already own. It sits on the instep. Orientation, mounting steps and left/right checks are covered in the {guide}.'
     ),
     imageAlt: t('シューレースマウントで靴ひもに取り付けた ORPHE CORE', 'ORPHE CORE attached to shoelaces with the shoelace mount'),
-    guide: t('シューレースマウントの詳しい使い方', 'Shoelace mount guide'),
+    guide: t('ガイド', 'guide'),
     store: t('ORPHE Official Store で購入', 'Buy at the ORPHE Official Store'),
   },
 };

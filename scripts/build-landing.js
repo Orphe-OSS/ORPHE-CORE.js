@@ -95,6 +95,10 @@ function build(v) {
   const alt = (text) => esc(text[v.lang]);
   const href = (item) => (item.local ? local(item.local) : item.href);
 
+  // The mount text links its own word "guide" ({guide}) to the guide page.
+  const guideLink = (text) => `<a class="lp-inline-link" href="${local('docs/shoelace-mount-guide.html')}"${gc('click-shoelace-mount-guide', 'Shoelace mount: Detailed guide')}>${text}</a>`;
+  const mountBody = { ja: c.hardware.mount.body.ja.replace('{guide}', guideLink(c.hardware.mount.guide.ja)), en: c.hardware.mount.body.en.replace('{guide}', guideLink(c.hardware.mount.guide.en)) };
+
   const sectionHead = (o, extra = '') => `
       <div class="lp-head">
         <p class="lp-eyebrow">${esc(o.eyebrow)}</p>
@@ -298,9 +302,8 @@ function build(v) {
         <div class="lp-split-copy">
           <p class="lp-eyebrow">${c.hardware.mount.eyebrow}</p>
           <h3>${L(c.hardware.mount.title)}</h3>
-          <p class="lp-lead">${L(c.hardware.mount.body)}</p>
+          <p class="lp-lead">${L(mountBody)}</p>
           <p class="lp-linkrow">
-            <a href="${local('docs/shoelace-mount-guide.html')}"${gc('click-shoelace-mount-guide', 'Shoelace mount: Detailed guide')}>${L(c.hardware.mount.guide)}</a>
             <a href="${c.links.mountStore}" target="_blank" rel="noopener"${gc('click-shoelace-mount-store', 'Shoelace mount: Store')}>${L(c.hardware.mount.store)}</a>
           </p>
         </div>

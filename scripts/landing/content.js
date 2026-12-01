@@ -40,7 +40,7 @@ const hero = {
   eyebrow: t('JAVASCRIPT LIBRARY FOR ORPHE CORE', 'JAVASCRIPT LIBRARY FOR ORPHE CORE'),
   title: t('足の動きを、<br>遊びに変える。', 'Connect foot motion<br>to your code.'),
   lead: t(
-    'ORPHE-CORE.js は、靴につけるモーションセンサー ORPHE CORE を、ブラウザの JavaScript から扱うためのライブラリです。センサー値と歩容データを受け取り、足で遊ぶゲームや作品をすぐに作れます。',
+    'ORPHE-CORE.js は、靴につけるモーションセンサー ORPHE CORE を、ブラウザの JavaScript から扱うためのライブラリです。センサー値と歩容データを受け取り、足の動きを様々な用途に活用できます。',
     'ORPHE-CORE.js is a library for using ORPHE CORE, a motion sensor worn on the shoe, from JavaScript in the browser. Read sensor values and gait data, control the LED, and prototype games, visuals, sound and research tools without leaving the browser.'
   ),
   tags: ['GAMES', 'VISUALS', 'SOUND', 'RESEARCH', 'EDUCATION'],
@@ -50,7 +50,7 @@ const hero = {
   playBadge: 'PLAY NOW',
   playCta: t('SUPER VIRTUAL HURDLE を今すぐ遊ぶ', 'Play SUPER VIRTUAL HURDLE now'),
   playNote: t(
-    'このゲームも ORPHE-CORE.js で作っています。CORE がなくても、キーボードで遊べます（← 長押しで加速、→ でジャンプ）。',
+    'このゲームも ORPHE-CORE.js で作っています。CORE がなくても、キーボードで遊ぶことが可能です。',
     'This game is built with ORPHE-CORE.js too. No CORE? Play with the keyboard: hold ← to accelerate, → to jump.'
   ),
   imageAlt: t(
@@ -68,7 +68,7 @@ const topLinks = [
 ];
 
 const stats = [
-  { num: '1', unit: 'LINE', text: t('script タグ1行で導入<br>インストール不要', 'One script tag<br>No install') },
+  { num: '1', unit: 'LINE', text: t('script タグ1行で導入<br>アプリのインストール不要', 'One script tag<br>No install') },
   { num: '200', unit: 'HZ', text: t('ORPHE CORE 3.0 の<br>解析性能', 'Analysis rate of<br>ORPHE CORE 3.0') },
   { num: '6', unit: 'AXIS', text: t('加速度 XYZ<br>角速度 XYZ', 'Acceleration XYZ<br>Angular velocity XYZ') },
   { num: '30+', unit: 'EXAMPLES', text: t('動かせるサンプルと<br>ソースコード', 'Runnable samples<br>with source code') },
@@ -226,7 +226,7 @@ const lanes = {
       ],
     },
     {
-      title: t('お手本から学びたい', 'I want to learn from working code'),
+      title: t('実装例から学びたい', 'I want to learn from working code'),
       sub: t('動くコードを読んで、改造する。', 'Read code that runs, then remix it.'),
       items: [
         { name: 'Examples', local: 'examples/', gc: 'click-path-examples-catalog', body: t('ゲーム、センサービューア、歩容解析、ガイド、スターターを目的別に探します。', 'Browse games, sensor viewers, gait analysis, guides and starters by purpose.') },
@@ -328,7 +328,7 @@ const examples = {
     id: 'starter-templates',
     heading: 'STARTER TEMPLATES',
     lead: t(
-      '1つのデータ型や通知モードを小さく試すための最小サンプルです。コピーして自分のアプリの出発点に。',
+      '1つのデータ型や通知モードを小さく試すための最小サンプルです。',
       'Minimal samples for trying one data type or notification mode at a time. Copy one as the starting point of your own app.'
     ),
     // [file, thumbnail, name, description, p5 sketch id, hasSource]
@@ -381,7 +381,7 @@ const workshop = {
   eyebrow: 'ORPHE CORE WORKSHOP ON YOUTUBE',
   title: t('見ながら、一緒に作れる。<br>全9本の動画ワークショップ。', 'Watch and build along.<br>A 9-part video workshop.'),
   lead: t(
-    'ORPHE CORE 3.0 と ORPHE-CORE.js で、モーションセンサーを使った IoT プログラミングを進める動画シリーズです。PC への最初の接続から、ChatGPT と作るシューティングゲーム、FFT による周波数解析まで。画面を見ながら同じコードを書いていけます。',
+    'ORPHE CORE 3.0 と ORPHE-CORE.js で、モーションセンサーを使った IoT プログラミングを進める動画シリーズです。PC への最初の接続から、ChatGPT と作るシューティングゲーム、FFT による周波数解析までを扱っています。',
     'A video series on IoT programming with a motion sensor, using ORPHE CORE 3.0 and ORPHE-CORE.js. From the first connection to your PC, to a shooting game built with ChatGPT, to frequency analysis with FFT. Follow the screen and write the same code. (Videos are in Japanese.)'
   ),
   startHere: 'START HERE',
@@ -423,7 +423,7 @@ const workshop = {
     tutorial: {
       tag: 'TUTORIAL',
       title: 'ORPHE-CORE.js Tutorial',
-      body: t('手順を追って学習できる Tutorial ページを公開しています。楽しんでください！', 'A step-by-step tutorial page is available. Enjoy!'),
+      body: t('手順を追って学習できる Tutorial ページを公開しています。', 'A step-by-step tutorial page is available. Enjoy!'),
     },
   },
 };

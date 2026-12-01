@@ -92,7 +92,7 @@ const hardware = {
     [t('両足計測', 'Both feet'), t('ORPHE CORE 3.0 が2個必要です', 'Requires two ORPHE CORE 3.0 units')],
     [t('同梱品', 'In the box'), t('本体、シューレースマウント、充電用 USB ケーブル', 'Sensor, shoelace mount, USB charging cable')],
   ],
-  buy: t('ショップで ORPHE CORE 3.0 を購入', 'Buy ORPHE CORE 3.0 at the shop'),
+  buy: t('ORPHE CORE 3.0 を購入', 'Buy ORPHE CORE 3.0'),
   product: t('製品の詳細', 'Product details'),
   mount: {
     eyebrow: 'SHOELACE MOUNT',

@@ -77,6 +77,13 @@ code, pre { font-family: var(--mono); }
 .lp-play-btn .lp-icon { width: 44%; height: 44%; margin-left: 6%; }
 .lp-play-btn-l { width: clamp(72px, 9vw, 104px); height: clamp(72px, 9vw, 104px); }
 
+/* Deprecation notice: ORPHE-CORE.js is moving to ORPHE-CORE-INSOLE.js. */
+.lp-deprecation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 10px clamp(20px, 4vw, 56px); border-bottom: 1px solid rgba(255, 107, 143, 0.45); background: rgba(255, 107, 143, 0.12); font-size: 14px; line-height: 1.7; }
+.lp-deprecation-text { flex: 1 1 420px; color: var(--ink); }
+.lp-deprecation-badge { display: inline-block; margin-right: 12px; padding: 2px 10px 1px; border-radius: 999px; background: var(--pink); color: var(--bg); font-size: 12px; font-weight: 900; letter-spacing: 0.08em; vertical-align: 1px; }
+.lp-deprecation-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: var(--pink); white-space: nowrap; }
+.lp-deprecation-link:hover { color: var(--ink); }
+
 /* Nav */
 .lp-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 72px; padding: 12px clamp(20px, 4vw, 56px); border-bottom: 1px solid var(--line); }
 .lp-brand { display: flex; align-items: center; gap: 14px; min-height: 44px; }

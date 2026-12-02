@@ -24,6 +24,18 @@ const links = {
   tutorial: 'https://orphe-oss.github.io/ORPHE-CORE.js/tutorial',
   bluefy: 'https://apps.apple.com/jp/app/bluefy-web-ble-browser/id1492822055',
   playlist: `https://www.youtube.com/playlist?list=${YT_LIST}`,
+  coreInsole: 'https://orphe-oss.github.io/ORPHE-CORE-INSOLE.js/',
+};
+
+// ページの一番上に出す、非推奨のお知らせ（main の #163 と同じ文言）。
+const deprecation = {
+  label: t('SDK非推奨化のお知らせ', 'SDK deprecation notice'),
+  badge: t('非推奨', 'Deprecated'),
+  body: t(
+    'このSDK（ORPHE-CORE.js）は統合SDK ORPHE-CORE-INSOLE.js への移行に伴い非推奨化されます。新規開発・移行は新SDKをご利用ください。',
+    'ORPHE-CORE.js is being deprecated in favor of the unified ORPHE-CORE-INSOLE.js SDK. Please use the new SDK for new projects and migration.'
+  ),
+  cta: t('ORPHE-CORE-INSOLE.js へ', 'Go to ORPHE-CORE-INSOLE.js'),
 };
 
 const nav = {
@@ -448,5 +460,5 @@ const closing = {
 };
 
 module.exports = {
-  links, nav, hero, topLinks, stats, hardware, how, data, quickstart, lanes, audience, examples, workshop, api, closing,
+  links, deprecation, nav, hero, topLinks, stats, hardware, how, data, quickstart, lanes, audience, examples, workshop, api, closing,
 };

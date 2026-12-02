@@ -228,6 +228,10 @@ function build(v) {
 </head>
 
 <body>
+  <div class="lp-deprecation" role="region" aria-label="${alt(c.deprecation.label)}">
+    <p class="lp-deprecation-text"><span class="lp-deprecation-badge">${L(c.deprecation.badge)}</span>${L(c.deprecation.body)}</p>
+    <a class="lp-deprecation-link" href="${c.links.coreInsole}"${gc('click-banner-core-insole', 'Banner: Migrate to ORPHE-CORE-INSOLE.js')}>${L(c.deprecation.cta)}${ICON.arrow}</a>
+  </div>
   <header class="lp-nav">
     <a class="lp-brand" href="${c.links.orphe}" aria-label="ORPHE">${logo('lp-logo')}<span>CORE.JS</span></a>
     <nav aria-label="Main">

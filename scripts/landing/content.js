@@ -134,7 +134,7 @@ const how = {
     },
     {
       label: 'RAW + ANALYZED',
-      title: t('生データも、歩様解析も', 'Raw data and analyzed results'),
+      title: t('生データも、歩容解析も', 'Raw data and analyzed results'),
       body: t(
         '6軸モーションセンサーの生データと、デバイス内で解析された歩容データを同時に取得できます。',
         'Get raw 6-axis motion sensor data and gait data analyzed on the device, at the same time.'

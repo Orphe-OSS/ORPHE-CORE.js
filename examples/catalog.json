@@ -399,6 +399,144 @@
       "public_navigation": "listed"
     },
     {
+      "id": "game-super-start",
+      "title": "SUPER VIRTUAL START",
+      "path": "examples/GAME-SUPER-START/",
+      "type": "web-app",
+      "status": "public",
+      "audience": [
+        "game-player",
+        "educator"
+      ],
+      "value": "Reaction to the starting gun: hold one ORPHE CORE still on \"SET\" and move the instant the gun fires. Faster than 0.100 s is a false start. Raw data of every attempt can be recorded.",
+      "topics": [
+        "game",
+        "virtual sports",
+        "track",
+        "sprint start",
+        "reaction time",
+        "recording"
+      ],
+      "data": [
+        "convertedAcc",
+        "convertedGyro"
+      ],
+      "devices": 1,
+      "validation": [
+        "static-page-check",
+        "thumbnail-exists",
+        "owner-real-device-check"
+      ],
+      "category": "virtual-sports",
+      "difficulty": "intermediate",
+      "featured": false,
+      "thumbnail": "examples/_thumbnails/super-start.png",
+      "sort_order": 206,
+      "links": {
+        "demo": "examples/GAME-SUPER-START/index.html",
+        "source": "examples/GAME-SUPER-START/"
+      },
+      "requires_device": true,
+      "device_count": 1,
+      "needs_real_device_validation": true,
+      "public_navigation": "listed"
+    },
+    {
+      "id": "game-super-relay",
+      "title": "SUPER VIRTUAL RELAY",
+      "path": "examples/GAME-SUPER-RELAY/",
+      "type": "web-app",
+      "status": "public",
+      "audience": [
+        "game-player",
+        "educator"
+      ],
+      "value": "Virtual 4×100m relay with one ORPHE CORE as the baton: shake it flat out on the track, then hold it still in the takeover zone to hand it on without losing speed. One to four players.",
+      "topics": [
+        "game",
+        "virtual sports",
+        "track",
+        "relay",
+        "baton pass",
+        "recording"
+      ],
+      "data": [
+        "convertedAcc",
+        "convertedGyro"
+      ],
+      "devices": 1,
+      "validation": [
+        "static-page-check",
+        "thumbnail-exists",
+        "owner-real-device-check"
+      ],
+      "category": "virtual-sports",
+      "difficulty": "intermediate",
+      "featured": false,
+      "thumbnail": "examples/_thumbnails/super-relay.png",
+      "sort_order": 207,
+      "links": {
+        "demo": "examples/GAME-SUPER-RELAY/index.html",
+        "source": "examples/GAME-SUPER-RELAY/"
+      },
+      "requires_device": true,
+      "device_count": 1,
+      "needs_real_device_validation": true,
+      "public_navigation": "listed"
+    },
+    {
+      "id": "game-super-adventure",
+      "title": "SUPER VIRTUAL ADVENTURE",
+      "path": "examples/GAME-SUPER-ADVENTURE/",
+      "type": "web-app",
+      "status": "public",
+      "audience": ["game-player", "educator"],
+      "value": "A side-scrolling action game seen through the runner's own eyes: stamp to run, toe up to jump. Speed builds up as long as you keep stamping: dash over wide gaps, slow down for small footholds. One miss sends you back to the start (an easy mode is included). ORPHE INSOLE support and a live chart of the raw acceleration.",
+      "topics": ["game", "action", "platformer", "first person", "running", "speed control", "insole"],
+      "data": ["convertedAcc", "euler"],
+      "devices": 2,
+      "validation": ["static-page-check", "thumbnail-exists", "owner-real-device-check"],
+      "category": "virtual-sports",
+      "difficulty": "intermediate",
+      "featured": false,
+      "thumbnail": "examples/_thumbnails/super-adventure.png",
+      "sort_order": 208,
+      "links": {
+        "demo": "examples/GAME-SUPER-ADVENTURE/index.html",
+        "source": "examples/GAME-SUPER-ADVENTURE/"
+      },
+      "requires_device": true,
+      "device_count": 2,
+      "needs_real_device_validation": true,
+      "public_navigation": "listed"
+    },
+    {
+      "id": "game-super-jump",
+      "title": "SUPER VIRTUAL JUMP",
+      "path": "examples/GAME-SUPER-JUMP/",
+      "type": "web-app",
+      "status": "public",
+      "audience": ["game-player", "educator"],
+      "value": "Long jump and triple jump on one page: stamp for the run-up, then really jump on the spot at the board. The measured height of the real jump decides how far you fly; the triple jump takes three real jumps timed to each ground contact. Three rounds against seven rivals, ORPHE INSOLE support, a live chart and optional recording of the raw data.",
+      "topics": ["game", "virtual sports", "long jump", "triple jump", "jump height", "quaternion", "insole"],
+      "data": ["convertedAcc", "quat"],
+      "devices": 2,
+      "validation": ["static-page-check", "thumbnail-exists", "owner-real-device-check"],
+      "category": "virtual-sports",
+      "difficulty": "intermediate",
+      "featured": false,
+      "thumbnail": "examples/_thumbnails/super-jump.png",
+      "sort_order": 209,
+      "links": {
+        "demo": "examples/GAME-SUPER-JUMP/index.html",
+        "source": "examples/GAME-SUPER-JUMP/"
+      },
+      "requires_device": true,
+      "device_count": 2,
+      "needs_real_device_validation": true,
+      "public_navigation": "listed"
+    },
+    {
       "id": "game-sprint-100m-vs",
       "title": "100m Sprint VS",
       "path": "examples/GAME-SPRINT-100M-VS/",

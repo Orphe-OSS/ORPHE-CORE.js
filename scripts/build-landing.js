@@ -99,6 +99,18 @@ function build(v) {
   const guideLink = (text) => `<a class="lp-inline-link" href="${local('docs/shoelace-mount-guide.html')}"${gc('click-shoelace-mount-guide', 'Shoelace mount: Detailed guide')}>${text}</a>`;
   const mountBody = { ja: c.hardware.mount.body.ja.replace('{guide}', guideLink(c.hardware.mount.guide.ja)), en: c.hardware.mount.body.en.replace('{guide}', guideLink(c.hardware.mount.guide.en)) };
 
+  // DATA の表は、通知の種類（NOTIFICATION）を左の列に置き、同じ種類が続く行を線でくくる。
+  // 線はセルごとに描くので、ラベルと横線はいつもその行（CATEGORY の見出し）の高さの真ん中にそろう
+  const dataHead = [3, 0, 1, 2].map((i) => c.data.head[i]);
+  const dataRows = c.data.rows.map(([cat, values, fn, type], i, rows) => {
+    const first = i === 0 || rows[i - 1][3] !== type;
+    const last = i === rows.length - 1 || rows[i + 1][3] !== type;
+    const pos = first && last ? 'single' : first ? 'first' : last ? 'last' : 'mid';
+    const cls = type === 'SENSOR_VALUES' ? 'lp-t-sensor' : type ? 'lp-t-step' : 'lp-t-any';
+    const label = first ? `<span class="lp-mono">${type || L(c.data.anytime)}</span><i aria-hidden="true"></i>` : '';
+    return `<tr${last ? ' class="lp-group-end"' : ''}><td class="lp-notif lp-notif-${pos} ${cls}"><div>${label}</div></td><th scope="row">${cat ? L(cat) : ''}</th><td>${L(values)}</td><td class="lp-mono">${fn}</td></tr>`;
+  }).join('\n            ');
+
   const sectionHead = (o, extra = '') => `
       <div class="lp-head">
         <p class="lp-eyebrow">${esc(o.eyebrow)}</p>
@@ -353,13 +365,13 @@ core.gotConvertedAcc = <span class="k">function</span> (acc) {
     <section class="lp-section" id="data-you-can-get">${sectionHead(c.data)}
       <div class="lp-table-wrap">
         <table class="lp-table">
-          <thead><tr>${c.data.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+          <thead><tr>${dataHead.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
           <tbody>
-            ${c.data.rows.map(([cat, values, fn, type]) => `<tr><th scope="row">${cat ? L(cat) : ''}</th><td>${L(values)}</td><td class="lp-mono">${fn}</td><td class="lp-mono ${type === 'SENSOR_VALUES' ? 'lp-t-sensor' : type ? 'lp-t-step' : 'lp-t-any'}">${type || L(c.data.anytime)}</td></tr>`).join('\n            ')}
+            ${dataRows}
           </tbody>
         </table>
+        <p class="lp-note lp-table-note">${L(c.data.note)}</p>
       </div>
-      <p class="lp-note">${L(c.data.note)}</p>
     </section>
 
     <section class="lp-section" id="start-in-3-minutes">

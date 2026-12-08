@@ -217,14 +217,30 @@ figure.lp-panel figcaption { padding: 10px 20px; border-top: 1px solid var(--lin
 /* Data table */
 .lp-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.03); }
 .lp-table { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 15px; text-align: left; }
-.lp-table th, .lp-table td { padding: 16px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); vertical-align: middle; font-weight: 400; }
+.lp-table th, .lp-table td { padding: 11px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); vertical-align: middle; font-weight: 400; }
 .lp-table th:first-child, .lp-table td:first-child { padding-left: 24px; }
 .lp-table th:last-child, .lp-table td:last-child { padding-right: 24px; }
 .lp-table thead th { padding-top: 12px; padding-bottom: 10px; border-bottom-color: var(--line-2); font-family: var(--display); font-size: 15px; letter-spacing: 0.18em; color: var(--mute); }
 .lp-table tbody th { width: 190px; font-weight: 900; }
 .lp-table tbody tr:last-child > * { border-bottom: 0; }
 .lp-table td.lp-mono { font-size: 14px; }
-.lp-table td:last-child { width: 170px; font-size: 12.5px; }
+.lp-table td.lp-notif { position: relative; width: 230px; padding-right: 0; font-size: 12.5px; }
+/* くくりの中では行の区切り線を出さず、くくりの終わりで区切る */
+.lp-table tr:not(.lp-group-end) td.lp-notif { border-bottom-color: transparent; }
+.lp-notif > div { display: flex; align-items: center; gap: 12px; }
+.lp-notif i { flex: 1; height: 0; border-top: 1px solid currentColor; opacity: 0.5; }
+/* 縦の線（右から 16px）と、最後の行へのびる短い横線 */
+.lp-notif-first::before, .lp-notif-mid::before, .lp-notif-last::before,
+.lp-notif-last::after { content: ""; position: absolute; border: 0 solid currentColor; opacity: 0.5; }
+.lp-notif-first::before, .lp-notif-mid::before, .lp-notif-last::before { right: 16px; border-left-width: 1px; }
+.lp-notif-first::before { top: 50%; bottom: -1px; }
+.lp-notif-mid::before { top: 0; bottom: -1px; }
+.lp-notif-last::before { top: 0; bottom: 50%; }
+.lp-notif-last::after { top: 50%; right: 0; width: 16px; border-top-width: 1px; }
+/* 通知のセルが無い行でも、CATEGORY の左の余白を同じにする */
+.lp-table tbody th[scope="row"] { padding-left: 12px; }
+/* 表の下の注記は、表の枠の中に入れる */
+.lp-table-note { padding: 12px 24px 14px; border-top: 1px solid var(--line-2); font-size: 13px; line-height: 1.8; }
 .lp-t-sensor { color: var(--cyan); }
 .lp-t-step { color: var(--lime); }
 .lp-t-any { color: var(--mute); font-family: var(--body); }

@@ -10,6 +10,8 @@
  *   - 足上げ・振る・ゆっくり下ろす … dyn は 1〜5G 程度でゆっくり上がる → 数えない
  *   - ふみこみの着地             … dyn は 8〜24G（立って、感度ふつうの場合）まで一気に上がる → その瞬間に数える
  * 重力の推定・接続直後の扱い・感度の段階・じどう調整は、中に持っている UdonStepDetector をそのまま使います。
+ * 感度「とてもやさしい」「ふわふわ」では、着地ではなく、前からの UdonStepDetector の判定で数えます
+ * （そっと踏む人や座って遊ぶ人は、着地の衝撃がほとんど出ないため）。
  * 純ロジックなので、Node（tests/udon-landing-detector.test.js）でもブラウザでも同じコードが動きます。
  *
  * 使い方は UdonStepDetector と同じです:
@@ -23,9 +25,10 @@
   var Base = root.UdonStepDetector || (typeof require !== 'undefined' ? require('./step-detector.js') : null);
 
   // 感度ごとの「衝撃」のしきい値 [G]。
-  // ふつう（2）は、立って足踏みした録画（ラベル付き）で決めた値。とてもやさしい（4）は、座って足踏みした録画で確かめた値。
-  // しっかり（1）・やさしい（3）・ふわふわ（5）は、その間をうめた仮の値
-  var IMPACT_G = { 1: 7, 2: 5, 3: 3.5, 4: 2.5, 5: 1.5 };
+  // ふつう（2）は、立って足踏みした録画（ラベル付き）で決めた値。しっかり（1）・やさしい（3）は仮の値。
+  // とてもやさしい（4）・ふわふわ（5）はここに無く、前からの UdonStepDetector の判定で数える
+  // （そっと踏む人や座って遊ぶ人が数えられなくならないように）
+  var IMPACT_G = { 1: 7, 2: 5, 3: 3.5 };
 
   var DEFAULTS = {
     impactG: 5,          // dyn がこれをこえたら着地
@@ -56,6 +59,8 @@
     this.feet = [this._foot(), this._foot()];
     // true の間は UdonStepDetector の判定をそのまま使う（おためしモードの合成データは衝撃が弱いため）
     this.passthrough = false;
+    // true の間も UdonStepDetector の判定をそのまま使う（感度「とてもやさしい」「ふわふわ」）
+    this.legacy = false;
   }
 
   UdonLandingDetector.IMPACT_G = IMPACT_G;
@@ -65,24 +70,34 @@
     return { armed: true, lastT: -1e9, cur: null, lastPeak: 0, lowTs: -1e9, pending: null };
   };
 
+  // 感度の段階に合わせて、着地で数えるか（衝撃しきい値）、前からの判定を使うかを決める
+  UdonLandingDetector.prototype._useLevel = function (id) {
+    var legacy = !IMPACT_G[id];
+    if (!legacy) this.cfg.impactG = IMPACT_G[id];
+    if (legacy !== this.legacy) this.feet = [this._foot(), this._foot()];   // 数え方を切り替えたら、着地の途中の状態を捨てる
+    this.legacy = legacy;
+  };
+
   /** 感度をプリセット番号（1〜5）で設定 */
   UdonLandingDetector.prototype.setLevel = function (id) {
     var lv = this.base.setLevel(id);
-    if (IMPACT_G[lv.id]) this.cfg.impactG = IMPACT_G[lv.id];
+    this._useLevel(lv.id);
     return lv;
   };
 
-  /** じどう調整（ためしふみ）で決めたしきい値 [G]。いちばん近い感度の衝撃しきい値を使う */
+  /** じどう調整（ためしふみ）で決めたしきい値 [G]。いちばん近い感度の数え方を使う */
   UdonLandingDetector.prototype.setThreshold = function (g) {
     var t = this.base.setThreshold(g);
     var lv = Base.nearestLevel(t);
-    if (lv && IMPACT_G[lv.id]) this.cfg.impactG = IMPACT_G[lv.id];
+    if (lv) this._useLevel(lv.id);
     return t;
   };
 
   UdonLandingDetector.prototype.getThreshold = function () { return this.base.getThreshold(); };
-  /** いま使っている衝撃のしきい値 [G] */
-  UdonLandingDetector.prototype.impactThreshold = function () { return this.cfg.impactG; };
+  /** いま使っている衝撃のしきい値 [G]。前からの判定で数えている感度では null */
+  UdonLandingDetector.prototype.impactThreshold = function () { return this.legacy ? null : this.cfg.impactG; };
+  /** 前からの UdonStepDetector の判定で数えているか（感度「とてもやさしい」「ふわふわ」） */
+  UdonLandingDetector.prototype.usesStepDetector = function () { return this.legacy; };
   UdonLandingDetector.prototype.isLive = function (foot, nowMs, withinMs) { return this.base.isLive(foot, nowMs, withinMs); };
   UdonLandingDetector.prototype.setPassthrough = function (on) { this.passthrough = !!on; };
 
@@ -102,9 +117,9 @@
    */
   UdonLandingDetector.prototype.push = function (foot, ax, ay, az, tMs, sampleTs) {
     if (foot !== 0 && foot !== 1) return null;
-    // 重力推定などは UdonStepDetector に任せる（その「ふみ」の判定は、おためしモードのときだけ使う）
+    // 重力推定などは UdonStepDetector に任せる（その「ふみ」の判定は、おためしモードと、とてもやさしい・ふわふわで使う）
     var trig = this.base.push(foot, ax, ay, az, tMs, sampleTs);
-    if (this.passthrough) {
+    if (this.passthrough || this.legacy) {
       if (trig && this.onStep) this.onStep(trig);
       return trig;
     }

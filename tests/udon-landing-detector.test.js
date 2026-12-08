@@ -134,19 +134,25 @@ function swings(amp, seed) {
 for (const lv of [1, 2]) {
   assert.equal(run(landing(lv), 0, swings(6, 20 + lv), { packet: 4 }).length, 0, `a big 6 G swing is not counted (level ${lv})`);
 }
-for (const lv of [1, 2, 3, 4]) {
+for (const lv of [1, 2, 3]) {
   assert.equal(run(landing(lv), 0, swings(2, 30 + lv), { packet: 4 }).length, 0, `a 2 G swing is not counted (level ${lv})`);
 }
 
-// 3) 弱い着地（3G）は「しっかり」「ふつう」では数えず、「とてもやさしい」「ふわふわ」なら数える
+// 3) 弱い着地（3G）は「しっかり」「ふつう」では数えない。
+//    「とてもやさしい」「ふわふわ」は、前からの UdonStepDetector と同じ数え方をする
 {
   const soft = () => makeSignal({ durationMs: 12000, fs: 200, pulses: stomps(12, { liftG: 0.8, impactG: 3, impactMs: 14 }).pulses, seed: 5 });
   const counts = {};
   for (const lv of [1, 2, 3, 4, 5]) counts[lv] = run(landing(lv), 0, soft(), { packet: 4 }).length;
   assert.equal(counts[1], 0, 'firm level ignores soft landings');
   assert.equal(counts[2], 0, 'normal level ignores soft landings');
-  assert.equal(counts[4], 12, 'softer level counts every soft landing');
-  assert.equal(counts[5], 12, 'feather level counts every soft landing exactly once');
+  for (const lv of [4, 5]) {
+    const base = new UdonStepDetector();
+    base.setLevel(lv);
+    const expected = run(base, 0, soft(), { packet: 4 }).length;
+    assert.equal(counts[lv], expected, `level ${lv} counts the same as UdonStepDetector (${expected})`);
+    assert.ok(expected > 0, `level ${lv} counts soft steps`);
+  }
 }
 
 // 4) 静止しているだけなら、どの感度でも 0 ふみ
@@ -169,7 +175,7 @@ for (const lv of [1, 2, 3, 4, 5]) {
   const left = makeSignal({ durationMs: 10000, fs: 200, pulses: strong.pulses, seed: 31 });
   const echo = strong.pulses.map(p => ({ t: p.t + 5, amp: 4, widthMs: 12, axis: DOWN }));
   const right = makeSignal({ durationMs: 10000, fs: 200, pulses: echo, seed: 32 });
-  const found = runBoth(landing(4), left, right);
+  const found = runBoth(landing(3), left, right);
   assert.equal(found.filter(s => s.foot === 0).length, 10, 'the stomping foot is counted');
   assert.equal(found.filter(s => s.foot === 1).length, 0, 'vibration through the floor is not counted for the other foot');
 }
@@ -203,15 +209,22 @@ for (const lv of [1, 2, 3, 4, 5]) {
   const det = new UdonLandingDetector();
   for (const lv of UdonStepDetector.LEVELS) {
     assert.equal(det.setLevel(lv.id).id, lv.id);
-    assert.equal(det.impactThreshold(), UdonLandingDetector.IMPACT_G[lv.id], `impact threshold follows level ${lv.id}`);
+    const legacy = lv.id >= 4;
+    assert.equal(det.usesStepDetector(), legacy, `level ${lv.id} ${legacy ? 'uses' : 'does not use'} UdonStepDetector`);
+    assert.equal(det.impactThreshold(), legacy ? null : UdonLandingDetector.IMPACT_G[lv.id], `impact threshold follows level ${lv.id}`);
     assert.equal(det.getThreshold(), lv.threshold, 'getThreshold keeps the UdonStepDetector value (used by the game UI)');
   }
-  const impacts = UdonStepDetector.LEVELS.map(l => UdonLandingDetector.IMPACT_G[l.id]);
+  const impacts = UdonStepDetector.LEVELS.map(l => UdonLandingDetector.IMPACT_G[l.id]).filter(g => g !== undefined);
   assert.deepEqual(impacts, [...impacts].sort((a, b) => b - a), 'impact thresholds go from firm to gentle');
 
-  // じどう調整のしきい値は、いちばん近い感度の衝撃しきい値になる
-  det.setThreshold(0.2);
-  assert.equal(det.impactThreshold(), UdonLandingDetector.IMPACT_G[UdonStepDetector.nearestLevel(0.2).id]);
+  // じどう調整のしきい値は、いちばん近い感度の数え方になる
+  det.setThreshold(0.6);
+  assert.equal(det.impactThreshold(), UdonLandingDetector.IMPACT_G[UdonStepDetector.nearestLevel(0.6).id]);
+  assert.equal(det.usesStepDetector(), false);
+  det.setThreshold(0.2);   // とてもやさしいに近い → 前からの判定
+  assert.equal(UdonStepDetector.nearestLevel(0.2).id, 4);
+  assert.equal(det.usesStepDetector(), true, 'auto threshold near "softer" uses UdonStepDetector');
+  assert.equal(det.impactThreshold(), null);
 
   assert.equal(det.push(2, 0, 0, 1, 0), null, 'unknown foot is ignored');
   assert.equal(det.isLive(0, 1000), false);
@@ -245,6 +258,31 @@ for (const lv of [1, 2, 3, 4, 5]) {
   det.setPassthrough(false);
   det.reset();
   assert.equal(run(det, 0, sig).length, 0, 'the same weak demo steps have no landing impact');
+}
+
+// 12) とてもやさしい・ふわふわ（じどう調整で近くなったときも）は、UdonStepDetector とまったく同じに数える。
+//     ふつうに戻すと、また着地で数える
+{
+  const pulses = Array.from({ length: 12 }, (_, i) => ({ t: 1000 + i * 700, amp: 0.6, widthMs: 150, axis: UP }));
+  const sig = makeSignal({ durationMs: 10000, fs: 200, pulses, seed: 21 });
+  for (const lv of [4, 5]) {
+    const base = new UdonStepDetector();
+    base.setLevel(lv);
+    const expected = run(base, 0, sig, { packet: 4 });
+    const det = landing(lv);
+    const got = run(det, 0, sig, { packet: 4 });
+    assert.ok(expected.length >= 10, `UdonStepDetector counts gentle steps at level ${lv} (${expected.length})`);
+    assert.deepEqual(got.map(s => s.t), expected.map(s => s.t), `level ${lv} counts exactly like UdonStepDetector`);
+  }
+  const auto = new UdonLandingDetector();
+  auto.setThreshold(0.12);
+  const base = new UdonStepDetector();
+  base.setThreshold(0.12);
+  assert.equal(run(auto, 0, sig, { packet: 4 }).length, run(base, 0, sig, { packet: 4 }).length, 'auto threshold near "feather" counts like UdonStepDetector');
+
+  const back = landing(4);
+  back.setLevel(2);
+  assert.equal(run(back, 0, sig, { packet: 4 }).length, 0, 'back on "normal", gentle steps without an impact are not counted');
 }
 
 console.log('udon-landing-detector.test.js passed');

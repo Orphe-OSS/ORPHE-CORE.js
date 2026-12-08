@@ -123,7 +123,8 @@
   };
   var run = null;          // ふみふみ中の記録
 
-  // 着地の衝撃で数える（landing-detector.js）。感度・じどう調整の段階は UdonStepDetector と共通
+  // 着地の衝撃で数える（landing-detector.js）。感度・じどう調整の段階は UdonStepDetector と共通。
+  // 感度「とてもやさしい」「ふわふわ」は、前からの UdonStepDetector の判定で数える
   var detector = new UdonLandingDetector({ onStep: handleImuStep });
   // ORPHE INSOLE の足うらの圧力（6ch）。CORE のときは使わない
   var press = new UdonInsolePressure({ onStep: handlePressStep });
@@ -281,7 +282,8 @@
       input: state.mode === 'demo' ? 'demo (synthetic, keyboard / tap)' : 'sensor',
       course: course.id + ' target ' + course.steps,
       sensitivity: (s.mode === 'auto' ? 'auto' : 'level ' + s.level) + ' / imu threshold ' + detector.getThreshold() +
-        ' G / imu impact ' + detector.impactThreshold() + ' G / pressure level ' + press.getLevel()
+        ' G / imu impact ' + (detector.usesStepDetector() ? 'off (step detector)' : detector.impactThreshold() + ' G') +
+        ' / pressure level ' + press.getLevel()
     };
     recLinks(meta, '');
     meta.user_agent = navigator.userAgent;

@@ -79,10 +79,11 @@ const topLinks = [
   { key: 'insole', label: 'SISTER SDK', name: 'ORPHE INSOLE SDK', href: links.insole, gc: 'click-link-insole-sdk', gcTitle: 'Top link: ORPHE INSOLE SDK' },
 ];
 
+// list: true は、2 行が並列の項目。せまくて数字の下に 1 行で回すときは「 / 」で区切る
 const stats = [
-  { num: '1', unit: 'LINE', text: t('script タグ1行で導入<br>アプリのインストール不要', 'One script tag<br>No app to install') },
+  { num: '1', unit: 'LINE', list: true, text: t('script タグ1行で導入<br>アプリのインストール不要', 'One script tag<br>No app to install') },
   { num: '200', unit: 'HZ', text: t('ORPHE CORE 3.0 の<br>解析性能', 'Analysis rate of<br>ORPHE CORE 3.0') },
-  { num: '6', unit: 'AXIS', text: t('加速度 XYZ<br>角速度 XYZ', 'Acceleration XYZ<br>Angular velocity XYZ') },
+  { num: '6', unit: 'AXIS', list: true, text: t('加速度 XYZ<br>角速度 XYZ', 'Acceleration XYZ<br>Angular velocity XYZ') },
   { num: '30+', unit: 'EXAMPLES', text: t('動かせるサンプルと<br>ソースコード', 'Runnable samples<br>with source code') },
 ];
 

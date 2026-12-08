@@ -64,6 +64,33 @@
     });
   });
 
+  // 数字の帯: 説明が数字の横に入らないマスだけ、数字の下に 1 行で回す（.is-below）
+  var stats = document.querySelectorAll('.lp-stats > div');
+  function layoutStats() {
+    stats.forEach(function (cell) { cell.classList.remove('is-below', 'is-below-wrap'); });
+    stats.forEach(function (cell) {
+      var num = cell.querySelector('.lp-stat-num');
+      var text = cell.querySelector('.lp-stat-text');
+      if (!num || !text || text.offsetTop <= num.offsetTop + num.offsetHeight / 2) return;
+      cell.classList.add('is-below');
+      // 下に回した 1 行にも入らないときは、変なところで折れないよう、元の 2 行の区切りで折る
+      var line = parseFloat(getComputedStyle(text).lineHeight) || 20;
+      if (text.offsetHeight > line * 1.5) cell.classList.add('is-below-wrap');
+    });
+  }
+  if (stats.length) {
+    layoutStats();
+    // 幅が変わったときだけ並べ直す（高さの変化で何度も呼ばれないように）
+    var lastWidth = 0;
+    var onResize = function () {
+      var w = stats[0].parentNode.clientWidth;
+      if (w !== lastWidth) { lastWidth = w; layoutStats(); }
+    };
+    if (window.ResizeObserver) new ResizeObserver(onResize).observe(stats[0].parentNode);
+    else window.addEventListener('resize', onResize);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutStats);
+  }
+
   // Kept for links or bookmarks that call the old global.
   window.toggleLanguage = toggleLanguage;
 })();

@@ -119,16 +119,27 @@ html[data-lang="en"] .lp-hero h1 { font-size: clamp(38px, 4.9vw, 72px); line-hei
 /* Link bar and stats */
 .lp-toplinks, .lp-stats { display: grid; gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
 .lp-toplinks { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+/* 区切り線は各マスが右と下に描く。列の数で最後の行に空きが出ても、そこはページの背景のまま */
+.lp-toplinks, .lp-stats { background: var(--bg); }
+.lp-toplinks a, .lp-stats > div { box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); }
 .lp-toplinks a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 88px; padding: 18px clamp(20px, 2.4vw, 32px); background: var(--bg-2); }
 .lp-toplinks a > span { display: flex; flex-direction: column; gap: 4px; }
 .lp-toplinks small { font-family: var(--display); font-size: 14px; letter-spacing: 0.2em; line-height: 1.2; color: var(--cyan); }
 .lp-toplinks strong { font-size: 17px; font-weight: 900; }
 .lp-toplinks .lp-icon { color: var(--lime); }
 .lp-stats { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
-.lp-stats > div { display: flex; align-items: center; gap: 18px; padding: 26px clamp(20px, 4vw, 48px); background: var(--bg); }
+.lp-stats > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 26px clamp(20px, 4vw, 48px); background: var(--bg); }
 .lp-stat-num { padding-top: 4px; font-family: var(--display); font-size: 54px; line-height: 1; white-space: nowrap; }
 .lp-stat-num span { padding-left: 6px; font-size: 24px; color: var(--cyan); }
-.lp-stat-text { font-size: 13px; line-height: 1.6; color: var(--mute); }
+/* 説明はふだん数字の横に 2 行。横に入らないときだけ、数字の下に 1 行で回す（js/landing.js が .is-below を付ける）。
+   1 文字ずつ縦に並ばないよう、横に置くときは説明を折り返さない */
+.lp-stat-text { min-width: max-content; font-size: 13px; line-height: 1.6; color: var(--mute); }
+.lp-stat-join { display: none; }
+.lp-stats > div.is-below .lp-stat-text { flex-basis: 100%; min-width: 0; }
+.lp-stats > div.is-below .lp-stat-br { display: none; }
+.lp-stats > div.is-below .lp-stat-join { display: inline; white-space: pre; }
+.lp-stats > div.is-below-wrap .lp-stat-br { display: inline; }
+.lp-stats > div.is-below-wrap .lp-stat-join { display: none; }
 
 /* Sections */
 .lp-section { display: flex; flex-direction: column; gap: 40px; max-width: 1280px; margin: 0 auto; padding: var(--space) var(--gutter) 0; }

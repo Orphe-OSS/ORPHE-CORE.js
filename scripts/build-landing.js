@@ -111,6 +111,14 @@ function build(v) {
     return `<tr${last ? ' class="lp-group-end"' : ''}><td class="lp-notif lp-notif-${pos} ${cls}"><div>${label}</div></td><th scope="row">${cat ? L(cat) : ''}</th><td>${L(values)}</td><td class="lp-mono">${fn}</td></tr>`;
   }).join('\n            ');
 
+  // 数字の帯の説明は、ふだんは数字の横に 2 行。数字の下に回したとき（.is-below）は 1 行にする。
+  // 並列の 2 行（list）は「 / 」で、そうでなければ英語だけ空白でつなぐ
+  const statText = (s) => {
+    const join = (lang) => (s.list ? ' / ' : lang === 'en' ? ' ' : '');
+    const one = (str, lang) => str.replace(/<br>/g, `<br class="lp-stat-br"><span class="lp-stat-join">${join(lang)}</span>`);
+    return { ja: one(s.text.ja, 'ja'), en: one(s.text.en, 'en') };
+  };
+
   const sectionHead = (o, extra = '') => `
       <div class="lp-head">
         <p class="lp-eyebrow">${esc(o.eyebrow)}</p>
@@ -288,7 +296,7 @@ function build(v) {
     </section>
 
     <section class="lp-stats" aria-label="Key facts">
-      ${c.stats.map((s) => `<div><p class="lp-stat-num">${s.num}<span>${s.unit}</span></p><p class="lp-stat-text">${L(s.text)}</p></div>`).join('\n      ')}
+      ${c.stats.map((s) => `<div><p class="lp-stat-num">${s.num}<span>${s.unit}</span></p><p class="lp-stat-text">${L(statText(s))}</p></div>`).join('\n      ')}
     </section>
 
     <section class="lp-section" id="core-specs">${sectionHead(c.hardware)}

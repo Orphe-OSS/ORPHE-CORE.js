@@ -62,7 +62,7 @@ const hero = {
   playBadge: 'PLAY NOW',
   playCta: t('SUPER VIRTUAL HURDLE を今すぐ遊ぶ', 'Play SUPER VIRTUAL HURDLE now'),
   playNote: t(
-    'このゲームは ORPHE-CORE.js で作成されています。CORE がなくても、キーボードで遊ぶことが可能です。',
+    'このゲームは ORPHE-CORE.js で作成されています。<br>CORE がなくても、キーボードで遊ぶことが可能です。',
     'This game is built with ORPHE-CORE.js too. No CORE? Play with the keyboard: hold ← to accelerate, → to jump.'
   ),
   imageAlt: t(

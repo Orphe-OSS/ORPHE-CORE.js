@@ -291,14 +291,16 @@ function build(v) {
           <figcaption class="lp-dim-label">29 mm</figcaption>
         </figure>
         <div class="lp-specs">
-          <p class="lp-specs-title">ORPHE CORE 3.0</p>
+          <div class="lp-specs-head">
+            <p class="lp-specs-title">ORPHE CORE 3.0</p>
+            <a class="lp-plate-link" href="${c.links.product}" target="_blank" rel="noopener">${L(c.hardware.product)}</a>
+          </div>
           <dl>
             ${c.hardware.specs.map(([k, val, mono]) => `<div><dt>${L(k)}</dt><dd${mono ? ' class="lp-mono"' : ''}>${L(val)}</dd></div>`).join('\n            ')}
           </dl>
         </div>
         <div class="lp-plate-buy">
           <a class="lp-btn lp-btn-primary" href="${c.links.shop}" target="_blank" rel="noopener"${gc('click-link-buy-core', 'Hardware: Buy ORPHE CORE 3.0')}>${L(c.hardware.buy)}${ICON.arrow}</a>
-          <a class="lp-plate-link" href="${c.links.product}" target="_blank" rel="noopener">${L(c.hardware.product)}</a>
         </div>
       </div>
       <div class="lp-split" id="shoelace-mount">

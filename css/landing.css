@@ -175,7 +175,9 @@ html[data-lang="en"] .lp-hero h1 { font-size: clamp(38px, 4.9vw, 72px); line-hei
 .lp-dim-label { font-family: var(--mono); font-size: 13px; line-height: 1.2; }
 figcaption.lp-dim-label { width: 190px; text-align: center; }
 .lp-specs { flex: 1 1 380px; min-width: 0; }
-.lp-specs-title { padding-bottom: 10px; font-family: var(--display); font-size: 30px; letter-spacing: 0.08em; line-height: 1.2; }
+.lp-specs-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; padding-bottom: 10px; }
+.lp-specs-head .lp-plate-link { min-height: 0; }
+.lp-specs-title { font-family: var(--display); font-size: 30px; letter-spacing: 0.08em; line-height: 1.2; }
 .lp-specs dl > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; min-height: 46px; padding: 6px 0; border-top: 1px solid #b9c0cc; font-size: 15px; }
 .lp-specs dl > div:last-child { border-bottom: 1px solid #b9c0cc; }
 .lp-specs dt { color: #4a5468; }

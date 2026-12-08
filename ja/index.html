@@ -68,7 +68,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-  <link href="../css/landing.css?v=943d4cd7" rel="stylesheet">
+  <link href="../css/landing.css?v=b981ee73" rel="stylesheet">
   <script src="../js/site-analytics.js"></script>
 </head>
 
@@ -258,18 +258,13 @@ core.gotConvertedAcc = <span class="k">function</span> (acc) {
           <p class="lp-eyebrow">QUICK START</p>
           <h2><span class="ja" lang="ja">3分で、接続を試す。</span><span class="en" lang="en">Try connecting in 3 minutes.</span></h2>
           <ol class="lp-steps">
-            <li><span class="lp-step-num">1</span><div><strong><span class="ja" lang="ja">コードを貼る</span><span class="en" lang="en">Paste the code</span></strong><p><span class="ja" lang="ja">右のコードを index.html として保存します。読み込みは CDN から。</span><span class="en" lang="en">Save the code on the right as index.html. The library loads from the CDN.</span></p></div></li>
+            <li><span class="lp-step-num">1</span><div><strong><span class="ja" lang="ja">コードを保存する</span><span class="en" lang="en">Save the code</span></strong><p><span class="ja" lang="ja">右の DOWNLOAD で index.html を保存します。読み込みは CDN から。</span><span class="en" lang="en">Press DOWNLOAD to save index.html. The library loads from the CDN.</span></p></div></li>
             <li><span class="lp-step-num">2</span><div><strong><span class="ja" lang="ja">Chrome か Edge で開く</span><span class="en" lang="en">Open it in Chrome or Edge</span></strong><p><span class="ja" lang="ja">Connect ORPHE を押して、一覧から自分の CORE を選びます。</span><span class="en" lang="en">Press Connect ORPHE and pick your CORE from the list.</span></p></div></li>
             <li><span class="lp-step-num">3</span><div><strong><span class="ja" lang="ja">LED が光れば成功</span><span class="en" lang="en">The LED lights up</span></strong><p><span class="ja" lang="ja">接続できました。次はコールバックを足して、センサー値を受け取ります。</span><span class="en" lang="en">You are connected. Next, add a callback and receive sensor values.</span></p></div></li>
           </ol>
-          <p class="lp-actions">
-            <a class="lp-btn lp-btn-primary" href="../docs/getting-started-p5.html" data-goatcounter-click="click-guide-p5" data-goatcounter-title="Guide: p5.js starter"><span class="ja" lang="ja">p5.js ですぐ試す</span><span class="en" lang="en">Try the p5.js starter</span></a>
-            <a class="lp-btn lp-btn-ghost" href="../docs/getting-started-vscode.html" data-goatcounter-click="click-guide-vscode" data-goatcounter-title="Guide: VSCode"><span class="ja" lang="ja">VSCode で始める</span><span class="en" lang="en">Start with VSCode</span></a>
-            <a class="lp-btn lp-btn-ghost" href="../docs/getting-started-led.html" data-goatcounter-click="click-guide-led" data-goatcounter-title="Guide: LED control"><span class="ja" lang="ja">LED 制御を試す</span><span class="en" lang="en">Try LED control</span></a>
-          </p>
         </div>
         <div class="lp-panel">
-          <p class="lp-panel-bar"><strong>index.html</strong><button class="lp-copy" type="button" data-copy-target="lp-quickstart-code">COPY</button></p>
+          <p class="lp-panel-bar"><strong>index.html</strong><b class="lp-panel-actions"><button class="lp-copy" type="button" data-download-target="lp-quickstart-code" data-download-name="index.html" data-goatcounter-click="click-quickstart-download" data-goatcounter-title="Quick start: Download index.html">DOWNLOAD</button><button class="lp-copy lp-copy-icon" type="button" data-copy-target="lp-quickstart-code" aria-label="Copy" title="Copy"><svg class="lp-icon lp-icon-copy" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H9"/></svg><svg class="lp-icon lp-icon-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button></b></p>
           <pre class="lp-code" id="lp-quickstart-code"><code>&lt;<span class="k">button</span> onclick=<span class="s">"connectOrphe()"</span>&gt;Connect ORPHE&lt;/<span class="k">button</span>&gt;
 &lt;<span class="k">script</span> src=<span class="s">"https://cdn.jsdelivr.net/gh/Orphe-OSS/ORPHE-CORE.js@v1.4.2/js/ORPHE-CORE.js"</span>&gt;&lt;/<span class="k">script</span>&gt;
 &lt;<span class="k">script</span>&gt;
@@ -850,7 +845,7 @@ core.gotConvertedAcc = <span class="k">function</span> (acc) {
     <p>&copy; 2022 Tetsuaki BABA</p>
   </footer>
 
-  <script src="../js/landing.js?v=f6120059"></script>
+  <script src="../js/landing.js?v=e4a3de26"></script>
 </body>
 
 </html>

@@ -192,7 +192,7 @@ const quickstart = {
   eyebrow: 'QUICK START',
   title: t('3分で、接続を試す。', 'Try connecting in 3 minutes.'),
   steps: [
-    [t('コードを貼る', 'Paste the code'), t('右のコードを index.html として保存します。読み込みは CDN から。', 'Save the code on the right as index.html. The library loads from the CDN.')],
+    [t('コードを保存する', 'Save the code'), t('右の DOWNLOAD で index.html を保存します。読み込みは CDN から。', 'Press DOWNLOAD to save index.html. The library loads from the CDN.')],
     [t('Chrome か Edge で開く', 'Open it in Chrome or Edge'), t('Connect ORPHE を押して、一覧から自分の CORE を選びます。', 'Press Connect ORPHE and pick your CORE from the list.')],
     [t('LED が光れば成功', 'The LED lights up'), t('接続できました。次はコールバックを足して、センサー値を受け取ります。', 'You are connected. Next, add a callback and receive sensor values.')],
   ],
@@ -201,6 +201,7 @@ const quickstart = {
   led: t('LED 制御を試す', 'Try LED control'),
   ledComment: t('// LED を点灯', '// turn the LED on'),
   copy: 'COPY',
+  download: 'DOWNLOAD',
   copied: 'COPIED',
   cdnLabel: 'CDN LINKS',
   toolkitNote: t('接続 UI・デバイス操作・設定まわりのツールキット', 'Toolkit for connection UI, device controls and settings'),

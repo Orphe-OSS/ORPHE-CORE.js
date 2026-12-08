@@ -83,6 +83,8 @@ const ICON = {
   arrow: '<svg class="lp-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   out: '<svg class="lp-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>',
   play: '<svg class="lp-icon lp-icon-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  copy: '<svg class="lp-icon lp-icon-copy" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H9"/></svg>',
+  check: '<svg class="lp-icon lp-icon-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
 };
 
 const logo = (cls) => `<svg class="${cls}" viewBox="0 0 1116 192" role="img" aria-label="ORPHE">${LOGO_PATHS.map((d) => `<path d="${d}"/>`).join('')}<rect x="885" y="36" width="20" height="120" rx="1"/></svg>`;
@@ -390,14 +392,9 @@ core.gotConvertedAcc = <span class="k">function</span> (acc) {
           <ol class="lp-steps">
             ${c.quickstart.steps.map(([title, body], i) => `<li><span class="lp-step-num">${i + 1}</span><div><strong>${L(title)}</strong><p>${L(body)}</p></div></li>`).join('\n            ')}
           </ol>
-          <p class="lp-actions">
-            <a class="lp-btn lp-btn-primary" href="${local('docs/getting-started-p5.html')}"${gc('click-guide-p5', 'Guide: p5.js starter')}>${L(c.quickstart.p5)}</a>
-            <a class="lp-btn lp-btn-ghost" href="${local('docs/getting-started-vscode.html')}"${gc('click-guide-vscode', 'Guide: VSCode')}>${L(c.quickstart.vscode)}</a>
-            <a class="lp-btn lp-btn-ghost" href="${local('docs/getting-started-led.html')}"${gc('click-guide-led', 'Guide: LED control')}>${L(c.quickstart.led)}</a>
-          </p>
         </div>
         <div class="lp-panel">
-          <p class="lp-panel-bar"><strong>index.html</strong><button class="lp-copy" type="button" data-copy-target="lp-quickstart-code">${c.quickstart.copy}</button></p>
+          <p class="lp-panel-bar"><strong>index.html</strong><b class="lp-panel-actions"><button class="lp-copy" type="button" data-download-target="lp-quickstart-code" data-download-name="index.html"${gc('click-quickstart-download', 'Quick start: Download index.html')}>${c.quickstart.download}</button><button class="lp-copy lp-copy-icon" type="button" data-copy-target="lp-quickstart-code" aria-label="Copy" title="Copy">${ICON.copy}${ICON.check}</button></b></p>
           <pre class="lp-code" id="lp-quickstart-code"><code>&lt;<span class="k">button</span> onclick=<span class="s">"connectOrphe()"</span>&gt;Connect ORPHE&lt;/<span class="k">button</span>&gt;
 &lt;<span class="k">script</span> src=<span class="s">"${CDN}ORPHE-CORE.js"</span>&gt;&lt;/<span class="k">script</span>&gt;
 &lt;<span class="k">script</span>&gt;

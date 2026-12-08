@@ -173,6 +173,13 @@ html[data-lang="en"] .lp-hero h1 { font-size: clamp(38px, 4.9vw, 72px); line-hei
 .lp-code .c { color: var(--mute); }
 .lp-copy { flex: none; min-height: 44px; padding: 3px 14px 0; background: none; border: 0; cursor: pointer; font-family: var(--display); font-size: 16px; letter-spacing: 0.16em; color: var(--cyan); }
 .lp-copy:hover { color: var(--lime); }
+.lp-panel-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; font-weight: inherit; }
+/* QUICK START のコピーはアイコンだけ。押したらチェックに変わる */
+.lp-copy-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; padding: 0; }
+.lp-copy-icon .lp-icon { width: 18px; height: 18px; stroke-width: 2; }
+.lp-copy-icon .lp-icon-check, .lp-copy-icon.is-done .lp-icon-copy { display: none; }
+.lp-copy-icon.is-done .lp-icon-check { display: block; color: var(--lime); }
+.lp-copy-icon.is-failed { color: var(--mute); }
 
 /* Hardware */
 .lp-plate { --plate-pad: clamp(24px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px; padding: var(--plate-pad); border-radius: 20px; background: #eef1f6; color: #0b1020; }

@@ -68,7 +68,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-  <link href="./css/landing.css?v=ec7d97e2" rel="stylesheet">
+  <link href="./css/landing.css?v=b981ee73" rel="stylesheet">
   <script src="./js/site-analytics.js"></script>
 </head>
 
@@ -133,10 +133,10 @@
     </section>
 
     <section class="lp-stats" aria-label="Key facts">
-      <div><p class="lp-stat-num">1<span>LINE</span></p><p class="lp-stat-text"><span class="ja" lang="ja">script タグ1行で導入<br>アプリのインストール不要</span><span class="en" lang="en">One script tag<br>No app to install</span></p></div>
-      <div><p class="lp-stat-num">200<span>HZ</span></p><p class="lp-stat-text"><span class="ja" lang="ja">ORPHE CORE 3.0 の<br>解析性能</span><span class="en" lang="en">Analysis rate of<br>ORPHE CORE 3.0</span></p></div>
-      <div><p class="lp-stat-num">6<span>AXIS</span></p><p class="lp-stat-text"><span class="ja" lang="ja">加速度 XYZ<br>角速度 XYZ</span><span class="en" lang="en">Acceleration XYZ<br>Angular velocity XYZ</span></p></div>
-      <div><p class="lp-stat-num">30+<span>EXAMPLES</span></p><p class="lp-stat-text"><span class="ja" lang="ja">動かせるサンプルと<br>ソースコード</span><span class="en" lang="en">Runnable samples<br>with source code</span></p></div>
+      <div><p class="lp-stat-num">1<span>LINE</span></p><p class="lp-stat-text"><span class="ja" lang="ja">script タグ1行で導入<br class="lp-stat-br"><span class="lp-stat-join"> / </span>アプリのインストール不要</span><span class="en" lang="en">One script tag<br class="lp-stat-br"><span class="lp-stat-join"> / </span>No app to install</span></p></div>
+      <div><p class="lp-stat-num">200<span>HZ</span></p><p class="lp-stat-text"><span class="ja" lang="ja">ORPHE CORE 3.0 の<br class="lp-stat-br"><span class="lp-stat-join"></span>解析性能</span><span class="en" lang="en">Analysis rate of<br class="lp-stat-br"><span class="lp-stat-join"> </span>ORPHE CORE 3.0</span></p></div>
+      <div><p class="lp-stat-num">6<span>AXIS</span></p><p class="lp-stat-text"><span class="ja" lang="ja">加速度 XYZ<br class="lp-stat-br"><span class="lp-stat-join"> / </span>角速度 XYZ</span><span class="en" lang="en">Acceleration XYZ<br class="lp-stat-br"><span class="lp-stat-join"> / </span>Angular velocity XYZ</span></p></div>
+      <div><p class="lp-stat-num">30+<span>EXAMPLES</span></p><p class="lp-stat-text"><span class="ja" lang="ja">動かせるサンプルと<br class="lp-stat-br"><span class="lp-stat-join"></span>ソースコード</span><span class="en" lang="en">Runnable samples<br class="lp-stat-br"><span class="lp-stat-join"> </span>with source code</span></p></div>
     </section>
 
     <section class="lp-section" id="core-specs">
@@ -156,7 +156,10 @@
           <figcaption class="lp-dim-label">29 mm</figcaption>
         </figure>
         <div class="lp-specs">
-          <p class="lp-specs-title">ORPHE CORE 3.0</p>
+          <div class="lp-specs-head">
+            <p class="lp-specs-title">ORPHE CORE 3.0</p>
+            <a class="lp-plate-link" href="https://orphe.io/core" target="_blank" rel="noopener"><span class="ja" lang="ja">製品の詳細</span><span class="en" lang="en">Product details</span></a>
+          </div>
           <dl>
             <div><dt><span class="ja" lang="ja">サイズ</span><span class="en" lang="en">Size</span></dt><dd class="lp-mono">45 × 29 × 14 mm</dd></div>
             <div><dt><span class="ja" lang="ja">重量</span><span class="en" lang="en">Weight</span></dt><dd class="lp-mono"><span class="ja" lang="ja">約 20 g</span><span class="en" lang="en">Approx. 20 g</span></dd></div>
@@ -170,7 +173,6 @@
         </div>
         <div class="lp-plate-buy">
           <a class="lp-btn lp-btn-primary" href="https://shop.orphe.io/products/orphe-core-3-0" target="_blank" rel="noopener" data-goatcounter-click="click-link-buy-core" data-goatcounter-title="Hardware: Buy ORPHE CORE 3.0"><span class="ja" lang="ja">ORPHE CORE 3.0 を購入</span><span class="en" lang="en">Buy ORPHE CORE 3.0</span><svg class="lp-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="lp-plate-link" href="https://orphe.io/core" target="_blank" rel="noopener"><span class="ja" lang="ja">製品の詳細</span><span class="en" lang="en">Product details</span></a>
         </div>
       </div>
       <div class="lp-split" id="shoelace-mount">
@@ -235,19 +237,19 @@ core.gotConvertedAcc = <span class="k">function</span> (acc) {
       </div>
       <div class="lp-table-wrap">
         <table class="lp-table">
-          <thead><tr><th scope="col">CATEGORY</th><th scope="col">VALUES</th><th scope="col">CALLBACK / METHOD</th><th scope="col">NOTIFICATION</th></tr></thead>
+          <thead><tr><th scope="col">NOTIFICATION</th><th scope="col">CATEGORY</th><th scope="col">VALUES</th><th scope="col">CALLBACK / METHOD</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><span class="ja" lang="ja">モーションセンサー値</span><span class="en" lang="en">Motion sensor values</span></th><td><span class="ja" lang="ja">加速度（G）</span><span class="en" lang="en">Acceleration (G)</span></td><td class="lp-mono">gotConvertedAcc</td><td class="lp-mono lp-t-sensor">SENSOR_VALUES</td></tr>
-            <tr><th scope="row"></th><td><span class="ja" lang="ja">角速度（deg/s）</span><span class="en" lang="en">Angular velocity (deg/s)</span></td><td class="lp-mono">gotConvertedGyro</td><td class="lp-mono lp-t-sensor">SENSOR_VALUES</td></tr>
-            <tr><th scope="row"></th><td><span class="ja" lang="ja">クォータニオン・オイラー角</span><span class="en" lang="en">Quaternion, Euler angles</span></td><td class="lp-mono">gotQuat · gotEuler</td><td class="lp-mono lp-t-sensor">SENSOR_VALUES</td></tr>
-            <tr><th scope="row"><span class="ja" lang="ja">歩容解析</span><span class="en" lang="en">Gait analysis</span></th><td><span class="ja" lang="ja">歩数・歩行/走行の種別・方向・距離・立脚/遊脚時間</span><span class="en" lang="en">Steps, walk/run type, direction, distance, stance/swing duration</span></td><td class="lp-mono">gotGait</td><td class="lp-mono lp-t-step">STEP_ANALYSIS</td></tr>
-            <tr><th scope="row"><span class="ja" lang="ja">足部の指標</span><span class="en" lang="en">Foot metrics</span></th><td><span class="ja" lang="ja">ストライド・プロネーション</span><span class="en" lang="en">Stride, pronation</span></td><td class="lp-mono">gotStride · gotPronation</td><td class="lp-mono lp-t-step">STEP_ANALYSIS</td></tr>
-            <tr><th scope="row"></th><td><span class="ja" lang="ja">着地衝撃・接地角</span><span class="en" lang="en">Landing impact, foot angle</span></td><td class="lp-mono">gotLandingImpact · gotFootAngle</td><td class="lp-mono lp-t-step">STEP_ANALYSIS</td></tr>
-            <tr><th scope="row"><span class="ja" lang="ja">デバイス制御</span><span class="en" lang="en">Device control</span></th><td><span class="ja" lang="ja">LED・装着位置・センサーリセット・デバイス情報</span><span class="en" lang="en">LED, mount position, sensor reset, device information</span></td><td class="lp-mono">setLED · setMountPosition · getDeviceInformation</td><td class="lp-mono lp-t-any"><span class="ja" lang="ja">いつでも</span><span class="en" lang="en">Any time</span></td></tr>
+            <tr><td class="lp-notif lp-notif-first lp-t-sensor"><div><span class="lp-mono">SENSOR_VALUES</span><i aria-hidden="true"></i></div></td><th scope="row"><span class="ja" lang="ja">モーションセンサー値</span><span class="en" lang="en">Motion sensor values</span></th><td><span class="ja" lang="ja">加速度（G）</span><span class="en" lang="en">Acceleration (G)</span></td><td class="lp-mono">gotConvertedAcc</td></tr>
+            <tr><td class="lp-notif lp-notif-mid lp-t-sensor"><div></div></td><th scope="row"></th><td><span class="ja" lang="ja">角速度（deg/s）</span><span class="en" lang="en">Angular velocity (deg/s)</span></td><td class="lp-mono">gotConvertedGyro</td></tr>
+            <tr class="lp-group-end"><td class="lp-notif lp-notif-last lp-t-sensor"><div></div></td><th scope="row"></th><td><span class="ja" lang="ja">クォータニオン・オイラー角</span><span class="en" lang="en">Quaternion, Euler angles</span></td><td class="lp-mono">gotQuat · gotEuler</td></tr>
+            <tr><td class="lp-notif lp-notif-first lp-t-step"><div><span class="lp-mono">STEP_ANALYSIS</span><i aria-hidden="true"></i></div></td><th scope="row"><span class="ja" lang="ja">歩容解析</span><span class="en" lang="en">Gait analysis</span></th><td><span class="ja" lang="ja">歩数・歩行/走行の種別・方向・距離・立脚/遊脚時間</span><span class="en" lang="en">Steps, walk/run type, direction, distance, stance/swing duration</span></td><td class="lp-mono">gotGait</td></tr>
+            <tr><td class="lp-notif lp-notif-mid lp-t-step"><div></div></td><th scope="row"><span class="ja" lang="ja">足部の指標</span><span class="en" lang="en">Foot metrics</span></th><td><span class="ja" lang="ja">ストライド・プロネーション</span><span class="en" lang="en">Stride, pronation</span></td><td class="lp-mono">gotStride · gotPronation</td></tr>
+            <tr class="lp-group-end"><td class="lp-notif lp-notif-last lp-t-step"><div></div></td><th scope="row"></th><td><span class="ja" lang="ja">着地衝撃・接地角</span><span class="en" lang="en">Landing impact, foot angle</span></td><td class="lp-mono">gotLandingImpact · gotFootAngle</td></tr>
+            <tr class="lp-group-end"><td class="lp-notif lp-notif-single lp-t-any"><div><span class="lp-mono"><span class="ja" lang="ja">いつでも</span><span class="en" lang="en">Any time</span></span><i aria-hidden="true"></i></div></td><th scope="row"><span class="ja" lang="ja">デバイス制御</span><span class="en" lang="en">Device control</span></th><td><span class="ja" lang="ja">LED・装着位置・センサーリセット・デバイス情報</span><span class="en" lang="en">LED, mount position, sensor reset, device information</span></td><td class="lp-mono">setLED · setMountPosition · getDeviceInformation</td></tr>
           </tbody>
         </table>
+        <p class="lp-note lp-table-note"><span class="ja" lang="ja">センサー値と歩容解析の両方がほしいときは、begin() に <code>STEP_ANALYSIS_AND_SENSOR_VALUES</code> を指定します。</span><span class="en" lang="en">Need both sensor values and gait analysis? Pass <code>STEP_ANALYSIS_AND_SENSOR_VALUES</code> to begin().</span></p>
       </div>
-      <p class="lp-note"><span class="ja" lang="ja">センサー値と歩容解析の両方がほしいときは、begin() に <code>STEP_ANALYSIS_AND_SENSOR_VALUES</code> を指定します。</span><span class="en" lang="en">Need both sensor values and gait analysis? Pass <code>STEP_ANALYSIS_AND_SENSOR_VALUES</code> to begin().</span></p>
     </section>
 
     <section class="lp-section" id="start-in-3-minutes">
@@ -256,18 +258,13 @@ core.gotConvertedAcc = <span class="k">function</span> (acc) {
           <p class="lp-eyebrow">QUICK START</p>
           <h2><span class="ja" lang="ja">3分で、接続を試す。</span><span class="en" lang="en">Try connecting in 3 minutes.</span></h2>
           <ol class="lp-steps">
-            <li><span class="lp-step-num">1</span><div><strong><span class="ja" lang="ja">コードを貼る</span><span class="en" lang="en">Paste the code</span></strong><p><span class="ja" lang="ja">右のコードを index.html として保存します。読み込みは CDN から。</span><span class="en" lang="en">Save the code on the right as index.html. The library loads from the CDN.</span></p></div></li>
+            <li><span class="lp-step-num">1</span><div><strong><span class="ja" lang="ja">コードを保存する</span><span class="en" lang="en">Save the code</span></strong><p><span class="ja" lang="ja">右の DOWNLOAD で index.html を保存します。読み込みは CDN から。</span><span class="en" lang="en">Press DOWNLOAD to save index.html. The library loads from the CDN.</span></p></div></li>
             <li><span class="lp-step-num">2</span><div><strong><span class="ja" lang="ja">Chrome か Edge で開く</span><span class="en" lang="en">Open it in Chrome or Edge</span></strong><p><span class="ja" lang="ja">Connect ORPHE を押して、一覧から自分の CORE を選びます。</span><span class="en" lang="en">Press Connect ORPHE and pick your CORE from the list.</span></p></div></li>
             <li><span class="lp-step-num">3</span><div><strong><span class="ja" lang="ja">LED が光れば成功</span><span class="en" lang="en">The LED lights up</span></strong><p><span class="ja" lang="ja">接続できました。次はコールバックを足して、センサー値を受け取ります。</span><span class="en" lang="en">You are connected. Next, add a callback and receive sensor values.</span></p></div></li>
           </ol>
-          <p class="lp-actions">
-            <a class="lp-btn lp-btn-primary" href="./docs/getting-started-p5.html" data-goatcounter-click="click-guide-p5" data-goatcounter-title="Guide: p5.js starter"><span class="ja" lang="ja">p5.js ですぐ試す</span><span class="en" lang="en">Try the p5.js starter</span></a>
-            <a class="lp-btn lp-btn-ghost" href="./docs/getting-started-vscode.html" data-goatcounter-click="click-guide-vscode" data-goatcounter-title="Guide: VSCode"><span class="ja" lang="ja">VSCode で始める</span><span class="en" lang="en">Start with VSCode</span></a>
-            <a class="lp-btn lp-btn-ghost" href="./docs/getting-started-led.html" data-goatcounter-click="click-guide-led" data-goatcounter-title="Guide: LED control"><span class="ja" lang="ja">LED 制御を試す</span><span class="en" lang="en">Try LED control</span></a>
-          </p>
         </div>
         <div class="lp-panel">
-          <p class="lp-panel-bar"><strong>index.html</strong><button class="lp-copy" type="button" data-copy-target="lp-quickstart-code">COPY</button></p>
+          <p class="lp-panel-bar"><strong>index.html</strong><b class="lp-panel-actions"><button class="lp-copy" type="button" data-download-target="lp-quickstart-code" data-download-name="index.html" data-goatcounter-click="click-quickstart-download" data-goatcounter-title="Quick start: Download index.html">DOWNLOAD</button><button class="lp-copy lp-copy-icon" type="button" data-copy-target="lp-quickstart-code" aria-label="Copy" title="Copy"><svg class="lp-icon lp-icon-copy" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H9"/></svg><svg class="lp-icon lp-icon-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button></b></p>
           <pre class="lp-code" id="lp-quickstart-code"><code>&lt;<span class="k">button</span> onclick=<span class="s">"connectOrphe()"</span>&gt;Connect ORPHE&lt;/<span class="k">button</span>&gt;
 &lt;<span class="k">script</span> src=<span class="s">"https://cdn.jsdelivr.net/gh/Orphe-OSS/ORPHE-CORE.js@v1.4.2/js/ORPHE-CORE.js"</span>&gt;&lt;/<span class="k">script</span>&gt;
 &lt;<span class="k">script</span>&gt;
@@ -848,7 +845,7 @@ core.gotConvertedAcc = <span class="k">function</span> (acc) {
     <p>&copy; 2022 Tetsuaki BABA</p>
   </footer>
 
-  <script src="./js/landing.js?v=6ad83791"></script>
+  <script src="./js/landing.js?v=e4a3de26"></script>
 </body>
 
 </html>

@@ -79,10 +79,11 @@ const topLinks = [
   { key: 'insole', label: 'SISTER SDK', name: 'ORPHE INSOLE SDK', href: links.insole, gc: 'click-link-insole-sdk', gcTitle: 'Top link: ORPHE INSOLE SDK' },
 ];
 
+// list: true は、2 行が並列の項目。せまくて数字の下に 1 行で回すときは「 / 」で区切る
 const stats = [
-  { num: '1', unit: 'LINE', text: t('script タグ1行で導入<br>アプリのインストール不要', 'One script tag<br>No app to install') },
+  { num: '1', unit: 'LINE', list: true, text: t('script タグ1行で導入<br>アプリのインストール不要', 'One script tag<br>No app to install') },
   { num: '200', unit: 'HZ', text: t('ORPHE CORE 3.0 の<br>解析性能', 'Analysis rate of<br>ORPHE CORE 3.0') },
-  { num: '6', unit: 'AXIS', text: t('加速度 XYZ<br>角速度 XYZ', 'Acceleration XYZ<br>Angular velocity XYZ') },
+  { num: '6', unit: 'AXIS', list: true, text: t('加速度 XYZ<br>角速度 XYZ', 'Acceleration XYZ<br>Angular velocity XYZ') },
   { num: '30+', unit: 'EXAMPLES', text: t('動かせるサンプルと<br>ソースコード', 'Runnable samples<br>with source code') },
 ];
 
@@ -191,7 +192,7 @@ const quickstart = {
   eyebrow: 'QUICK START',
   title: t('3分で、接続を試す。', 'Try connecting in 3 minutes.'),
   steps: [
-    [t('コードを貼る', 'Paste the code'), t('右のコードを index.html として保存します。読み込みは CDN から。', 'Save the code on the right as index.html. The library loads from the CDN.')],
+    [t('コードを保存する', 'Save the code'), t('右の DOWNLOAD で index.html を保存します。読み込みは CDN から。', 'Press DOWNLOAD to save index.html. The library loads from the CDN.')],
     [t('Chrome か Edge で開く', 'Open it in Chrome or Edge'), t('Connect ORPHE を押して、一覧から自分の CORE を選びます。', 'Press Connect ORPHE and pick your CORE from the list.')],
     [t('LED が光れば成功', 'The LED lights up'), t('接続できました。次はコールバックを足して、センサー値を受け取ります。', 'You are connected. Next, add a callback and receive sensor values.')],
   ],
@@ -200,6 +201,7 @@ const quickstart = {
   led: t('LED 制御を試す', 'Try LED control'),
   ledComment: t('// LED を点灯', '// turn the LED on'),
   copy: 'COPY',
+  download: 'DOWNLOAD',
   copied: 'COPIED',
   cdnLabel: 'CDN LINKS',
   toolkitNote: t('接続 UI・デバイス操作・設定まわりのツールキット', 'Toolkit for connection UI, device controls and settings'),

@@ -17,6 +17,9 @@ const c = require('./landing/content.js');
 const pkg = require('../package.json');
 
 const ROOT = path.join(__dirname, '..');
+// Asset URLs carry a hash of the file, so browsers fetch the new CSS/JS after a change.
+const assetHash = (rel) => require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex').slice(0, 8);
+const ASSET_V = { css: assetHash('css/landing.css'), js: assetHash('js/landing.js') };
 const SITE = 'https://orphe-oss.github.io/ORPHE-CORE.js/';
 const GH_TREE = `${c.links.github}/tree/main/examples/`;
 const GH_STARTER = `${c.links.github}/blob/main/starter-templates/`;
@@ -80,6 +83,8 @@ const ICON = {
   arrow: '<svg class="lp-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   out: '<svg class="lp-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>',
   play: '<svg class="lp-icon lp-icon-fill" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  copy: '<svg class="lp-icon lp-icon-copy" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H9"/></svg>',
+  check: '<svg class="lp-icon lp-icon-check" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
 };
 
 const logo = (cls) => `<svg class="${cls}" viewBox="0 0 1116 192" role="img" aria-label="ORPHE">${LOGO_PATHS.map((d) => `<path d="${d}"/>`).join('')}<rect x="885" y="36" width="20" height="120" rx="1"/></svg>`;
@@ -91,6 +96,30 @@ function build(v) {
   const local = (p) => v.prefix + encodeURI(p);
   const alt = (text) => esc(text[v.lang]);
   const href = (item) => (item.local ? local(item.local) : item.href);
+
+  // The mount text links its own word "guide" ({guide}) to the guide page.
+  const guideLink = (text) => `<a class="lp-inline-link" href="${local('docs/shoelace-mount-guide.html')}"${gc('click-shoelace-mount-guide', 'Shoelace mount: Detailed guide')}>${text}</a>`;
+  const mountBody = { ja: c.hardware.mount.body.ja.replace('{guide}', guideLink(c.hardware.mount.guide.ja)), en: c.hardware.mount.body.en.replace('{guide}', guideLink(c.hardware.mount.guide.en)) };
+
+  // DATA の表は、通知の種類（NOTIFICATION）を左の列に置き、同じ種類が続く行を線でくくる。
+  // 線はセルごとに描くので、ラベルと横線はいつもその行（CATEGORY の見出し）の高さの真ん中にそろう
+  const dataHead = [3, 0, 1, 2].map((i) => c.data.head[i]);
+  const dataRows = c.data.rows.map(([cat, values, fn, type], i, rows) => {
+    const first = i === 0 || rows[i - 1][3] !== type;
+    const last = i === rows.length - 1 || rows[i + 1][3] !== type;
+    const pos = first && last ? 'single' : first ? 'first' : last ? 'last' : 'mid';
+    const cls = type === 'SENSOR_VALUES' ? 'lp-t-sensor' : type ? 'lp-t-step' : 'lp-t-any';
+    const label = first ? `<span class="lp-mono">${type || L(c.data.anytime)}</span><i aria-hidden="true"></i>` : '';
+    return `<tr${last ? ' class="lp-group-end"' : ''}><td class="lp-notif lp-notif-${pos} ${cls}"><div>${label}</div></td><th scope="row">${cat ? L(cat) : ''}</th><td>${L(values)}</td><td class="lp-mono">${fn}</td></tr>`;
+  }).join('\n            ');
+
+  // 数字の帯の説明は、ふだんは数字の横に 2 行。数字の下に回したとき（.is-below）は 1 行にする。
+  // 並列の 2 行（list）は「 / 」で、そうでなければ英語だけ空白でつなぐ
+  const statText = (s) => {
+    const join = (lang) => (s.list ? ' / ' : lang === 'en' ? ' ' : '');
+    const one = (str, lang) => str.replace(/<br>/g, `<br class="lp-stat-br"><span class="lp-stat-join">${join(lang)}</span>`);
+    return { ja: one(s.text.ja, 'ja'), en: one(s.text.en, 'en') };
+  };
 
   const sectionHead = (o, extra = '') => `
       <div class="lp-head">
@@ -216,11 +245,15 @@ function build(v) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-  <link href="${v.prefix}css/landing.css" rel="stylesheet">
+  <link href="${v.prefix}css/landing.css?v=${ASSET_V.css}" rel="stylesheet">
   <script src="${v.prefix}js/site-analytics.js"></script>
 </head>
 
 <body>
+  <div class="lp-deprecation" role="region" aria-label="${alt(c.deprecation.label)}">
+    <p class="lp-deprecation-text"><span class="lp-deprecation-badge">${L(c.deprecation.badge)}</span>${L(c.deprecation.body)}</p>
+    <a class="lp-deprecation-link" href="${c.links.coreInsole}"${gc('click-banner-core-insole', 'Banner: Migrate to ORPHE-CORE-INSOLE.js')}>${L(c.deprecation.cta)}${ICON.arrow}</a>
+  </div>
   <header class="lp-nav">
     <a class="lp-brand" href="${c.links.orphe}" aria-label="ORPHE">${logo('lp-logo')}<span>CORE.JS</span></a>
     <nav aria-label="Main">
@@ -253,10 +286,9 @@ function build(v) {
         <img src="${local('examples/_thumbnails/super-hurdle.png')}" alt="${alt(c.hero.imageAlt)}">
         <span class="lp-hero-play">
           <span class="lp-play-btn" aria-hidden="true">${ICON.play}</span>
-          <span class="lp-hero-play-text"><span class="lp-badge">${c.hero.playBadge}</span><strong>${L(c.hero.playCta)}</strong></span>
+          <span class="lp-hero-play-text"><span class="lp-badge">${c.hero.playBadge}</span><strong>${L(c.hero.playCta)}</strong><span class="lp-hero-play-note">${L(c.hero.playNote)}</span></span>
         </span>
       </a>
-      <p class="lp-hero-note">${L(c.hero.playNote)}</p>
     </section>
 
     <section class="lp-toplinks" aria-label="Important links">
@@ -266,7 +298,7 @@ function build(v) {
     </section>
 
     <section class="lp-stats" aria-label="Key facts">
-      ${c.stats.map((s) => `<div><p class="lp-stat-num">${s.num}<span>${s.unit}</span></p><p class="lp-stat-text">${L(s.text)}</p></div>`).join('\n      ')}
+      ${c.stats.map((s) => `<div><p class="lp-stat-num">${s.num}<span>${s.unit}</span></p><p class="lp-stat-text">${L(statText(s))}</p></div>`).join('\n      ')}
     </section>
 
     <section class="lp-section" id="core-specs">${sectionHead(c.hardware)}
@@ -281,24 +313,25 @@ function build(v) {
           <figcaption class="lp-dim-label">29 mm</figcaption>
         </figure>
         <div class="lp-specs">
-          <p class="lp-specs-title">ORPHE CORE 3.0</p>
+          <div class="lp-specs-head">
+            <p class="lp-specs-title">ORPHE CORE 3.0</p>
+            <a class="lp-plate-link" href="${c.links.product}" target="_blank" rel="noopener">${L(c.hardware.product)}</a>
+          </div>
           <dl>
             ${c.hardware.specs.map(([k, val, mono]) => `<div><dt>${L(k)}</dt><dd${mono ? ' class="lp-mono"' : ''}>${L(val)}</dd></div>`).join('\n            ')}
           </dl>
         </div>
+        <div class="lp-plate-buy">
+          <a class="lp-btn lp-btn-primary" href="${c.links.shop}" target="_blank" rel="noopener"${gc('click-link-buy-core', 'Hardware: Buy ORPHE CORE 3.0')}>${L(c.hardware.buy)}${ICON.arrow}</a>
+        </div>
       </div>
-      <p class="lp-linkrow">
-        <a href="${c.links.shop}" target="_blank" rel="noopener"${gc('click-link-buy-core', 'Hardware: Buy ORPHE CORE 3.0')}>${L(c.hardware.buy)}</a>
-        <a href="${c.links.product}" target="_blank" rel="noopener">${L(c.hardware.product)}</a>
-      </p>
       <div class="lp-split" id="shoelace-mount">
         <img class="lp-photo" src="${local('images/shoelace-mount-on-shoe.webp')}" alt="${alt(c.hardware.mount.imageAlt)}" loading="lazy">
         <div class="lp-split-copy">
           <p class="lp-eyebrow">${c.hardware.mount.eyebrow}</p>
           <h3>${L(c.hardware.mount.title)}</h3>
-          <p class="lp-lead">${L(c.hardware.mount.body)}</p>
+          <p class="lp-lead">${L(mountBody)}</p>
           <p class="lp-linkrow">
-            <a href="${local('docs/shoelace-mount-guide.html')}"${gc('click-shoelace-mount-guide', 'Shoelace mount: Detailed guide')}>${L(c.hardware.mount.guide)}</a>
             <a href="${c.links.mountStore}" target="_blank" rel="noopener"${gc('click-shoelace-mount-store', 'Shoelace mount: Store')}>${L(c.hardware.mount.store)}</a>
           </p>
         </div>
@@ -342,13 +375,13 @@ core.gotConvertedAcc = <span class="k">function</span> (acc) {
     <section class="lp-section" id="data-you-can-get">${sectionHead(c.data)}
       <div class="lp-table-wrap">
         <table class="lp-table">
-          <thead><tr>${c.data.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+          <thead><tr>${dataHead.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
           <tbody>
-            ${c.data.rows.map(([cat, values, fn, type]) => `<tr><th scope="row">${cat ? L(cat) : ''}</th><td>${L(values)}</td><td class="lp-mono">${fn}</td><td class="lp-mono ${type === 'SENSOR_VALUES' ? 'lp-t-sensor' : type ? 'lp-t-step' : 'lp-t-any'}">${type || L(c.data.anytime)}</td></tr>`).join('\n            ')}
+            ${dataRows}
           </tbody>
         </table>
+        <p class="lp-note lp-table-note">${L(c.data.note)}</p>
       </div>
-      <p class="lp-note">${L(c.data.note)}</p>
     </section>
 
     <section class="lp-section" id="start-in-3-minutes">
@@ -359,14 +392,9 @@ core.gotConvertedAcc = <span class="k">function</span> (acc) {
           <ol class="lp-steps">
             ${c.quickstart.steps.map(([title, body], i) => `<li><span class="lp-step-num">${i + 1}</span><div><strong>${L(title)}</strong><p>${L(body)}</p></div></li>`).join('\n            ')}
           </ol>
-          <p class="lp-actions">
-            <a class="lp-btn lp-btn-primary" href="${local('docs/getting-started-p5.html')}"${gc('click-guide-p5', 'Guide: p5.js starter')}>${L(c.quickstart.p5)}</a>
-            <a class="lp-btn lp-btn-ghost" href="${local('docs/getting-started-vscode.html')}"${gc('click-guide-vscode', 'Guide: VSCode')}>${L(c.quickstart.vscode)}</a>
-            <a class="lp-btn lp-btn-ghost" href="${local('docs/getting-started-led.html')}"${gc('click-guide-led', 'Guide: LED control')}>${L(c.quickstart.led)}</a>
-          </p>
         </div>
         <div class="lp-panel">
-          <p class="lp-panel-bar"><strong>index.html</strong><button class="lp-copy" type="button" data-copy-target="lp-quickstart-code">${c.quickstart.copy}</button></p>
+          <p class="lp-panel-bar"><strong>index.html</strong><b class="lp-panel-actions"><button class="lp-copy" type="button" data-download-target="lp-quickstart-code" data-download-name="index.html"${gc('click-quickstart-download', 'Quick start: Download index.html')}>${c.quickstart.download}</button><button class="lp-copy lp-copy-icon" type="button" data-copy-target="lp-quickstart-code" aria-label="Copy" title="Copy">${ICON.copy}${ICON.check}</button></b></p>
           <pre class="lp-code" id="lp-quickstart-code"><code>&lt;<span class="k">button</span> onclick=<span class="s">"connectOrphe()"</span>&gt;Connect ORPHE&lt;/<span class="k">button</span>&gt;
 &lt;<span class="k">script</span> src=<span class="s">"${CDN}ORPHE-CORE.js"</span>&gt;&lt;/<span class="k">script</span>&gt;
 &lt;<span class="k">script</span>&gt;
@@ -470,11 +498,11 @@ ${groupHead(tech)}
         </div>
         <div class="lp-grid lp-grid-l lp-grid-top">
           <article class="lp-card lp-card-l">
-            <a class="lp-card-media" href="${local('examples/WORKSHOP_07/')}" target="_blank"><img src="${local('examples/_thumbnails/workshop-07.png')}" alt="${alt(c.workshop.cards.material.alt)}" loading="lazy"></a>
-            <p class="lp-tag">${c.workshop.cards.material.tag}</p>
-            <h4>${c.workshop.cards.material.title}</h4>
-            <p class="lp-card-desc">${L(c.workshop.cards.material.body)}</p>
-            <p class="lp-card-links"><a class="lp-pill" href="${local('examples/WORKSHOP_07/')}" target="_blank">MATERIAL</a><a class="lp-textlink" href="${c.links.playlist}" target="_blank" rel="noopener">YOUTUBE</a></p>
+            <a class="lp-card-media lp-card-media-type" href="${c.links.tutorial}" target="_blank" aria-label="${c.workshop.cards.tutorial.title}"><span class="lp-type-big">STEP<br>BY STEP</span><span class="lp-mono">01 → 02 → 03 → …</span></a>
+            <p class="lp-tag">${c.workshop.cards.tutorial.tag}</p>
+            <h4>${c.workshop.cards.tutorial.title}</h4>
+            <p class="lp-card-desc">${L(c.workshop.cards.tutorial.body)}</p>
+            <p class="lp-card-links"><a class="lp-pill" href="${c.links.tutorial}" target="_blank">TUTORIAL</a></p>
           </article>
           <article class="lp-card lp-card-l">
             <a class="lp-card-media lp-card-media-tmu" href="${local('ws/tmu2025/')}" target="_blank"><img src="${local('examples/_thumbnails/ws-tmu2025.png')}" alt="${alt(c.workshop.cards.gallery.alt)}" loading="lazy"></a>
@@ -482,13 +510,6 @@ ${groupHead(tech)}
             <h4>${c.workshop.cards.gallery.title}</h4>
             <p class="lp-card-desc">${L(c.workshop.cards.gallery.body)}</p>
             <p class="lp-card-links"><a class="lp-pill" href="${local('ws/tmu2025/')}" target="_blank">GALLERY</a></p>
-          </article>
-          <article class="lp-card lp-card-l">
-            <a class="lp-card-media lp-card-media-type" href="${c.links.tutorial}" target="_blank" aria-label="${c.workshop.cards.tutorial.title}"><span class="lp-type-big">STEP<br>BY STEP</span><span class="lp-mono">01 → 02 → 03 → …</span></a>
-            <p class="lp-tag">${c.workshop.cards.tutorial.tag}</p>
-            <h4>${c.workshop.cards.tutorial.title}</h4>
-            <p class="lp-card-desc">${L(c.workshop.cards.tutorial.body)}</p>
-            <p class="lp-card-links"><a class="lp-pill" href="${c.links.tutorial}" target="_blank">TUTORIAL</a></p>
           </article>
         </div>
       </div>
@@ -533,7 +554,7 @@ ${groupHead(tech)}
     <p>&copy; 2022 Tetsuaki BABA</p>
   </footer>
 
-  <script src="${v.prefix}js/landing.js"></script>
+  <script src="${v.prefix}js/landing.js?v=${ASSET_V.js}"></script>
 </body>
 
 </html>

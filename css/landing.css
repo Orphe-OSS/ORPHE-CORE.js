@@ -77,6 +77,13 @@ code, pre { font-family: var(--mono); }
 .lp-play-btn .lp-icon { width: 44%; height: 44%; margin-left: 6%; }
 .lp-play-btn-l { width: clamp(72px, 9vw, 104px); height: clamp(72px, 9vw, 104px); }
 
+/* Deprecation notice: ORPHE-CORE.js is moving to ORPHE-CORE-INSOLE.js. */
+.lp-deprecation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 10px clamp(20px, 4vw, 56px); border-bottom: 1px solid rgba(255, 107, 143, 0.45); background: rgba(255, 107, 143, 0.12); font-size: 14px; line-height: 1.7; }
+.lp-deprecation-text { flex: 1 1 420px; color: var(--ink); }
+.lp-deprecation-badge { display: inline-block; margin-right: 12px; padding: 2px 10px 1px; border-radius: 999px; background: var(--pink); color: var(--bg); font-size: 12px; font-weight: 900; letter-spacing: 0.08em; vertical-align: 1px; }
+.lp-deprecation-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: var(--pink); white-space: nowrap; }
+.lp-deprecation-link:hover { color: var(--ink); }
+
 /* Nav */
 .lp-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 72px; padding: 12px clamp(20px, 4vw, 56px); border-bottom: 1px solid var(--line); }
 .lp-brand { display: flex; align-items: center; gap: 14px; min-height: 44px; }
@@ -95,10 +102,11 @@ code, pre { font-family: var(--mono); }
 .lp-hero h1 { font-size: clamp(40px, 5.6vw, 80px); font-weight: 900; line-height: 1.16; letter-spacing: -0.01em; }
 html[data-lang="en"] .lp-hero h1 { font-size: clamp(38px, 4.9vw, 72px); line-height: 1.08; }
 .lp-hero-lead { max-width: 560px; font-size: clamp(15px, 1.25vw, 17px); line-height: 1.95; color: var(--soft); }
-.lp-hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.lp-hero-tags span { padding: 8px 14px 6px; border: 1px solid var(--line-2); border-radius: 999px; font-family: var(--display); font-size: 16px; letter-spacing: 0.16em; line-height: 1; }
+.lp-hero-tags { display: flex; flex-wrap: wrap; gap: 6px 0; }
+.lp-hero-tags span { font-family: var(--display); font-size: 16px; letter-spacing: 0.16em; line-height: 1; }
+.lp-hero-tags span + span::before { content: "/"; margin: 0 0.75em 0 0.6em; color: var(--mute); }
 .lp-hero-meta { font-size: 13px; letter-spacing: 0.04em; color: var(--mute); }
-.lp-hero-media { position: relative; grid-row: 1 / span 2; grid-column: 2; min-height: 360px; overflow: hidden; }
+.lp-hero-media { position: relative; grid-column: 2; min-height: 360px; overflow: hidden; }
 .lp-hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; transition: transform 0.6s ease; }
 .lp-hero-media:hover img { transform: scale(1.03); }
 .lp-hero-media::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 42%; background: linear-gradient(90deg, var(--bg), rgba(4, 6, 15, 0)); }
@@ -106,21 +114,32 @@ html[data-lang="en"] .lp-hero h1 { font-size: clamp(38px, 4.9vw, 72px); line-hei
 .lp-hero-play { position: absolute; z-index: 2; left: clamp(20px, 4vw, 56px); right: 24px; bottom: clamp(20px, 3vw, 40px); display: flex; align-items: center; gap: 18px; color: var(--ink); }
 .lp-hero-play-text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .lp-hero-play-text strong { font-size: clamp(18px, 1.8vw, 24px); font-weight: 900; line-height: 1.35; }
-.lp-hero-note { grid-column: 1; padding: 0 28px clamp(40px, 5vw, 64px) clamp(20px, 5.6vw, 80px); max-width: 640px; font-size: 13px; line-height: 1.8; color: var(--mute); }
+.lp-hero-play-note { max-width: 34em; font-size: 13px; line-height: 1.7; color: var(--soft); }
 
 /* Link bar and stats */
 .lp-toplinks, .lp-stats { display: grid; gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
 .lp-toplinks { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+/* 区切り線は各マスが右と下に描く。列の数で最後の行に空きが出ても、そこはページの背景のまま */
+.lp-toplinks, .lp-stats { background: var(--bg); }
+.lp-toplinks a, .lp-stats > div { box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); }
 .lp-toplinks a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 88px; padding: 18px clamp(20px, 2.4vw, 32px); background: var(--bg-2); }
 .lp-toplinks a > span { display: flex; flex-direction: column; gap: 4px; }
 .lp-toplinks small { font-family: var(--display); font-size: 14px; letter-spacing: 0.2em; line-height: 1.2; color: var(--cyan); }
 .lp-toplinks strong { font-size: 17px; font-weight: 900; }
 .lp-toplinks .lp-icon { color: var(--lime); }
 .lp-stats { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
-.lp-stats > div { display: flex; align-items: center; gap: 18px; padding: 26px clamp(20px, 4vw, 48px); background: var(--bg); }
+.lp-stats > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 26px clamp(20px, 4vw, 48px); background: var(--bg); }
 .lp-stat-num { padding-top: 4px; font-family: var(--display); font-size: 54px; line-height: 1; white-space: nowrap; }
 .lp-stat-num span { padding-left: 6px; font-size: 24px; color: var(--cyan); }
-.lp-stat-text { font-size: 13px; line-height: 1.6; color: var(--mute); }
+/* 説明はふだん数字の横に 2 行。横に入らないときだけ、数字の下に 1 行で回す（js/landing.js が .is-below を付ける）。
+   1 文字ずつ縦に並ばないよう、横に置くときは説明を折り返さない */
+.lp-stat-text { min-width: max-content; font-size: 13px; line-height: 1.6; color: var(--mute); }
+.lp-stat-join { display: none; }
+.lp-stats > div.is-below .lp-stat-text { flex-basis: 100%; min-width: 0; }
+.lp-stats > div.is-below .lp-stat-br { display: none; }
+.lp-stats > div.is-below .lp-stat-join { display: inline; white-space: pre; }
+.lp-stats > div.is-below-wrap .lp-stat-br { display: inline; }
+.lp-stats > div.is-below-wrap .lp-stat-join { display: none; }
 
 /* Sections */
 .lp-section { display: flex; flex-direction: column; gap: 40px; max-width: 1280px; margin: 0 auto; padding: var(--space) var(--gutter) 0; }
@@ -132,6 +151,8 @@ html[data-lang="en"] .lp-hero h1 { font-size: clamp(38px, 4.9vw, 72px); line-hei
 .lp-linkrow { display: flex; flex-wrap: wrap; gap: 6px 32px; font-size: 15px; font-weight: 700; }
 .lp-linkrow a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--lime); }
 .lp-linkrow a:hover, .lp-more:hover { color: var(--cyan); }
+.lp-inline-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--lime); text-underline-offset: 0.25em; }
+.lp-inline-link:hover { color: var(--cyan); }
 
 .lp-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 24px; }
 .lp-pair-top { gap: 40px 64px; align-items: start; }
@@ -152,9 +173,16 @@ html[data-lang="en"] .lp-hero h1 { font-size: clamp(38px, 4.9vw, 72px); line-hei
 .lp-code .c { color: var(--mute); }
 .lp-copy { flex: none; min-height: 44px; padding: 3px 14px 0; background: none; border: 0; cursor: pointer; font-family: var(--display); font-size: 16px; letter-spacing: 0.16em; color: var(--cyan); }
 .lp-copy:hover { color: var(--lime); }
+.lp-panel-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; font-weight: inherit; }
+/* QUICK START のコピーはアイコンだけ。押したらチェックに変わる */
+.lp-copy-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; padding: 0; }
+.lp-copy-icon .lp-icon { width: 18px; height: 18px; stroke-width: 2; }
+.lp-copy-icon .lp-icon-check, .lp-copy-icon.is-done .lp-icon-copy { display: none; }
+.lp-copy-icon.is-done .lp-icon-check { display: block; color: var(--lime); }
+.lp-copy-icon.is-failed { color: var(--mute); }
 
 /* Hardware */
-.lp-plate { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px; padding: clamp(24px, 4vw, 48px); border-radius: 20px; background: #eef1f6; color: #0b1020; }
+.lp-plate { --plate-pad: clamp(24px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px; padding: var(--plate-pad); border-radius: 20px; background: #eef1f6; color: #0b1020; }
 .lp-device { flex: none; display: flex; flex-direction: column; gap: 8px; }
 .lp-device-row { display: flex; align-items: center; gap: 12px; }
 .lp-device-photo { position: relative; width: 190px; height: 276px; overflow: hidden; }
@@ -165,11 +193,18 @@ html[data-lang="en"] .lp-hero h1 { font-size: clamp(38px, 4.9vw, 72px); line-hei
 .lp-dim-label { font-family: var(--mono); font-size: 13px; line-height: 1.2; }
 figcaption.lp-dim-label { width: 190px; text-align: center; }
 .lp-specs { flex: 1 1 380px; min-width: 0; }
-.lp-specs-title { padding-bottom: 10px; font-family: var(--display); font-size: 30px; letter-spacing: 0.08em; line-height: 1.2; }
+.lp-specs-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; padding-bottom: 10px; }
+.lp-specs-head .lp-plate-link { min-height: 0; }
+.lp-specs-title { font-family: var(--display); font-size: 30px; letter-spacing: 0.08em; line-height: 1.2; }
 .lp-specs dl > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; min-height: 46px; padding: 6px 0; border-top: 1px solid #b9c0cc; font-size: 15px; }
 .lp-specs dl > div:last-child { border-bottom: 1px solid #b9c0cc; }
 .lp-specs dt { color: #4a5468; }
 .lp-specs dd.lp-mono { font-size: 14px; }
+/* Buying sits in its own band at the bottom of the plate, apart from the spec table. */
+.lp-plate-buy { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin: 0 calc(-1 * var(--plate-pad)) calc(-1 * var(--plate-pad)); padding: 24px var(--plate-pad); border-top: 1px solid #c9d0db; border-radius: 0 0 20px 20px; background: #e2e7ef; }
+.lp-plate-buy .lp-btn-primary { color: #0b1020; }
+.lp-plate-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: #0b1020; text-decoration: underline; text-underline-offset: 4px; }
+.lp-plate-link:hover { color: #2a5bd7; }
 
 .lp-split { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 56px; }
 .lp-split > * { flex: 1 1 380px; min-width: 0; }
@@ -200,14 +235,30 @@ figure.lp-panel figcaption { padding: 10px 20px; border-top: 1px solid var(--lin
 /* Data table */
 .lp-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.03); }
 .lp-table { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 15px; text-align: left; }
-.lp-table th, .lp-table td { padding: 16px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); vertical-align: middle; font-weight: 400; }
+.lp-table th, .lp-table td { padding: 11px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); vertical-align: middle; font-weight: 400; }
 .lp-table th:first-child, .lp-table td:first-child { padding-left: 24px; }
 .lp-table th:last-child, .lp-table td:last-child { padding-right: 24px; }
 .lp-table thead th { padding-top: 12px; padding-bottom: 10px; border-bottom-color: var(--line-2); font-family: var(--display); font-size: 15px; letter-spacing: 0.18em; color: var(--mute); }
 .lp-table tbody th { width: 190px; font-weight: 900; }
 .lp-table tbody tr:last-child > * { border-bottom: 0; }
 .lp-table td.lp-mono { font-size: 14px; }
-.lp-table td:last-child { width: 170px; font-size: 12.5px; }
+.lp-table td.lp-notif { position: relative; width: 230px; padding-right: 0; font-size: 12.5px; }
+/* くくりの中では行の区切り線を出さず、くくりの終わりで区切る */
+.lp-table tr:not(.lp-group-end) td.lp-notif { border-bottom-color: transparent; }
+.lp-notif > div { display: flex; align-items: center; gap: 12px; }
+.lp-notif i { flex: 1; height: 0; border-top: 1px solid currentColor; opacity: 0.5; }
+/* 縦の線（右から 16px）と、最後の行へのびる短い横線 */
+.lp-notif-first::before, .lp-notif-mid::before, .lp-notif-last::before,
+.lp-notif-last::after { content: ""; position: absolute; border: 0 solid currentColor; opacity: 0.5; }
+.lp-notif-first::before, .lp-notif-mid::before, .lp-notif-last::before { right: 16px; border-left-width: 1px; }
+.lp-notif-first::before { top: 50%; bottom: -1px; }
+.lp-notif-mid::before { top: 0; bottom: -1px; }
+.lp-notif-last::before { top: 0; bottom: 50%; }
+.lp-notif-last::after { top: 50%; right: 0; width: 16px; border-top-width: 1px; }
+/* 通知のセルが無い行でも、CATEGORY の左の余白を同じにする */
+.lp-table tbody th[scope="row"] { padding-left: 12px; }
+/* 表の下の注記は、表の枠の中に入れる */
+.lp-table-note { padding: 12px 24px 14px; border-top: 1px solid var(--line-2); font-size: 13px; line-height: 1.8; }
 .lp-t-sensor { color: var(--cyan); }
 .lp-t-step { color: var(--lime); }
 .lp-t-any { color: var(--mute); font-family: var(--body); }
@@ -323,10 +374,16 @@ figure.lp-panel figcaption { padding: 10px 20px; border-top: 1px solid var(--lin
   .lp-hero-copy { padding-right: clamp(20px, 5.6vw, 80px); }
   .lp-hero-media { grid-row: auto; grid-column: 1; aspect-ratio: 16 / 10; min-height: 0; }
   .lp-hero-media::before { display: none; }
-  .lp-hero-note { order: 3; padding-top: 16px; }
   .lp-nav nav { order: 3; flex: 1 1 100%; gap: 0 20px; }
 }
 
+/* Phones: the image is short, so the play text sits under it instead of on top. */
+@media (max-width: 640px) {
+  .lp-hero-media { aspect-ratio: auto; display: flex; flex-direction: column; }
+  .lp-hero-media img { position: relative; inset: auto; height: auto; aspect-ratio: 16 / 10; }
+  .lp-hero-media::after { display: none; }
+  .lp-hero-play { position: relative; left: auto; right: auto; bottom: auto; align-items: flex-start; padding: 20px clamp(20px, 5.6vw, 80px) 32px; }
+}
 @media (max-width: 520px) {
   .lp-device-photo { width: 150px; height: 216px; }
   .lp-device-photo img { left: -145px; top: -106px; width: 440px; height: 440px; }

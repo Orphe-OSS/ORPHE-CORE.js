@@ -24,6 +24,18 @@ const links = {
   tutorial: 'https://orphe-oss.github.io/ORPHE-CORE.js/tutorial',
   bluefy: 'https://apps.apple.com/jp/app/bluefy-web-ble-browser/id1492822055',
   playlist: `https://www.youtube.com/playlist?list=${YT_LIST}`,
+  coreInsole: 'https://orphe-oss.github.io/ORPHE-CORE-INSOLE.js/',
+};
+
+// ページの一番上に出す、非推奨のお知らせ（main の #163 と同じ文言）。
+const deprecation = {
+  label: t('SDK非推奨化のお知らせ', 'SDK deprecation notice'),
+  badge: t('非推奨', 'Deprecated'),
+  body: t(
+    'このSDK（ORPHE-CORE.js）は統合SDK ORPHE-CORE-INSOLE.js への移行に伴い非推奨化されます。新規開発・移行は新SDKをご利用ください。',
+    'ORPHE-CORE.js is being deprecated in favor of the unified ORPHE-CORE-INSOLE.js SDK. Please use the new SDK for new projects and migration.'
+  ),
+  cta: t('ORPHE-CORE-INSOLE.js へ', 'Go to ORPHE-CORE-INSOLE.js'),
 };
 
 const nav = {
@@ -38,10 +50,10 @@ const nav = {
 
 const hero = {
   eyebrow: t('JAVASCRIPT LIBRARY FOR ORPHE CORE', 'JAVASCRIPT LIBRARY FOR ORPHE CORE'),
-  title: t('足の動きを、<br>コードにつなぐ。', 'Connect foot motion<br>to your code.'),
+  title: t('足の動きを、<br>遊びに変える。', 'Turn foot motion<br>into play.'),
   lead: t(
-    'ORPHE CORE.js は、靴につけるモーションセンサ ORPHE CORE を、ブラウザの JavaScript から扱うためのライブラリです。センサ値と歩容データを受け取り、LED を制御して、ゲーム、ビジュアル、サウンド、研究用ツールまでブラウザだけで試作できます。',
-    'ORPHE CORE.js is a library for using ORPHE CORE, a motion sensor worn on the shoe, from JavaScript in the browser. Read sensor values and gait data, control the LED, and prototype games, visuals, sound and research tools without leaving the browser.'
+    'ORPHE-CORE.js は、靴につけるモーションセンサー ORPHE CORE を、ブラウザの JavaScript から扱うためのライブラリです。センサー値と歩容データを受け取り、足の動きを様々な用途に活用できます。',
+    'ORPHE-CORE.js is a library for using ORPHE CORE, a motion sensor worn on the shoe, from JavaScript in the browser. Read sensor values and gait data, and put foot motion to use in whatever you build.'
   ),
   tags: ['GAMES', 'VISUALS', 'SOUND', 'RESEARCH', 'EDUCATION'],
   ctaStart: t('3分で始める', 'Start in 3 minutes'),
@@ -50,8 +62,8 @@ const hero = {
   playBadge: 'PLAY NOW',
   playCta: t('SUPER VIRTUAL HURDLE を今すぐ遊ぶ', 'Play SUPER VIRTUAL HURDLE now'),
   playNote: t(
-    'この画面も ORPHE CORE.js で動く Example です。CORE がなくてもキーボード（← 長押しで加速、→ でジャンプ）で遊べます。',
-    'This screen is one of the examples, running on ORPHE CORE.js. No CORE yet? Play with the keyboard: hold ← to accelerate, → to jump.'
+    'このゲームは ORPHE-CORE.js で作成されています。<br>CORE がなくても、キーボードで遊ぶことが可能です。',
+    'This game is built with ORPHE-CORE.js.<br>No ORPHE CORE? You can play with the keyboard.'
   ),
   imageAlt: t(
     'SUPER VIRTUAL HURDLE のプレイ画面。夜のスタジアムでハードルを跳ぶランナー',
@@ -67,10 +79,11 @@ const topLinks = [
   { key: 'insole', label: 'SISTER SDK', name: 'ORPHE INSOLE SDK', href: links.insole, gc: 'click-link-insole-sdk', gcTitle: 'Top link: ORPHE INSOLE SDK' },
 ];
 
+// list: true は、2 行が並列の項目。せまくて数字の下に 1 行で回すときは「 / 」で区切る
 const stats = [
-  { num: '1', unit: 'LINE', text: t('script タグ1行で導入<br>インストール不要', 'One script tag<br>No install') },
+  { num: '1', unit: 'LINE', list: true, text: t('script タグ1行で導入<br>アプリのインストール不要', 'One script tag<br>No app to install') },
   { num: '200', unit: 'HZ', text: t('ORPHE CORE 3.0 の<br>解析性能', 'Analysis rate of<br>ORPHE CORE 3.0') },
-  { num: '6', unit: 'AXIS', text: t('加速度 XYZ<br>角速度 XYZ', 'Acceleration XYZ<br>Angular velocity XYZ') },
+  { num: '6', unit: 'AXIS', list: true, text: t('加速度 XYZ<br>角速度 XYZ', 'Acceleration XYZ<br>Angular velocity XYZ') },
   { num: '30+', unit: 'EXAMPLES', text: t('動かせるサンプルと<br>ソースコード', 'Runnable samples<br>with source code') },
 ];
 
@@ -92,26 +105,26 @@ const hardware = {
     [t('両足計測', 'Both feet'), t('ORPHE CORE 3.0 が2個必要です', 'Requires two ORPHE CORE 3.0 units')],
     [t('同梱品', 'In the box'), t('本体、シューレースマウント、充電用 USB ケーブル', 'Sensor, shoelace mount, USB charging cable')],
   ],
-  buy: t('ショップで ORPHE CORE 3.0 を購入', 'Buy ORPHE CORE 3.0 at the shop'),
-  product: t('ORPHE CORE 3.0 の製品ページ', 'ORPHE CORE 3.0 product page'),
+  buy: t('ORPHE CORE 3.0 を購入', 'Buy ORPHE CORE 3.0'),
+  product: t('製品の詳細', 'Product details'),
   mount: {
     eyebrow: 'SHOELACE MOUNT',
-    title: t('手持ちのシューズに、<br>正しく取り付ける。', 'Mount it correctly<br>on the shoes you own.'),
+    title: t('手持ちのシューズに、<br>取り付ける。', 'Attach it to<br>the shoes you own.'),
     body: t(
-      'ORPHE Official Store で購入できるシューレースマウントを使うと、ORPHE CORE 2.0 / 3.0 を靴ひものある手持ちのシューズに取り付けられます。足の甲に固定して使います。向き、取り付け手順、左右の確認はガイドにまとめています。',
-      'With the shoelace mount from the ORPHE Official Store, you can attach ORPHE CORE 2.0 / 3.0 to any laced shoes you already own. It sits on the instep. Orientation, mounting steps and left/right checks are covered in the guide.'
+      'ORPHE Official Store で購入できるシューレースマウントを使うと、ORPHE CORE 2.0 / 3.0 を靴ひものある手持ちのシューズに取り付けられます。足の甲に固定して使います。向き、取り付け手順、左右の確認は{guide}にまとめています。',
+      'With the shoelace mount from the ORPHE Official Store, you can attach ORPHE CORE 2.0 / 3.0 to any laced shoes you already own. It sits on the instep. Orientation, mounting steps and left/right checks are covered in the {guide}.'
     ),
     imageAlt: t('シューレースマウントで靴ひもに取り付けた ORPHE CORE', 'ORPHE CORE attached to shoelaces with the shoelace mount'),
-    guide: t('シューレースマウントの詳しい使い方', 'Shoelace mount guide'),
+    guide: t('ガイド', 'guide'),
     store: t('ORPHE Official Store で購入', 'Buy at the ORPHE Official Store'),
   },
 };
 
 const how = {
   eyebrow: 'HOW IT WORKS',
-  title: t('関数をひとつ書けば、<br>足の動きが届く。', 'Write one function.<br>Foot motion arrives.'),
+  title: t('関数をひとつで、<br>足の動きのデータを取得。', 'Write one function.<br>Get foot motion data.'),
   lead: t(
-    'ORPHE-CORE.js は Web Bluetooth で ORPHE CORE に接続し、センサが測った値をコールバック関数に渡します。受け取った値をどう使うかは自由。グラフにする、音を鳴らす、キャラクターを走らせる、CSV に記録する。',
+    'ORPHE-CORE.js は Web Bluetooth で ORPHE CORE に接続し、センサーが測った値をコールバック関数に渡します。受け取った値をどう使うかは自由。グラフにする、音を鳴らす、キャラクターを走らせる、CSV に記録する。',
     'ORPHE-CORE.js connects to ORPHE CORE over Web Bluetooth and hands the measured values to your callback functions. What you do with them is up to you: draw a chart, play a sound, make a character run, or log a CSV.'
   ),
   codeTitle: t('あなたが書くコード', 'The code you write'),
@@ -134,9 +147,9 @@ const how = {
     },
     {
       label: 'RAW + ANALYZED',
-      title: t('生データも、解析結果も', 'Raw data and analyzed results'),
+      title: t('生データも、歩容解析も', 'Raw data and gait analysis'),
       body: t(
-        '6軸モーションセンサの生データと、デバイス内で解析された歩容データを同時に取得できます。',
+        '6軸モーションセンサーの生データと、デバイス内で解析された歩容データを同時に取得できます。',
         'Get raw 6-axis motion sensor data and gait data analyzed on the device, at the same time.'
       ),
     },
@@ -144,7 +157,7 @@ const how = {
       label: 'START SMALL',
       title: t('最初の一歩は、LED から', 'Your first step: the LED'),
       body: t(
-        'まずはフルカラー LED を光らせて接続を確認。そのままセンサ値の取得へ進めます。',
+        'まずはフルカラー LED を光らせて接続を確認。そのままセンサー値の取得へ進めます。',
         'Light the full-color LED to confirm the connection, then move on to reading sensor values.'
       ),
     },
@@ -155,46 +168,47 @@ const data = {
   eyebrow: 'DATA',
   title: t('生の加速度から、<br>歩き方の解析まで。', 'From raw acceleration<br>to gait analysis.'),
   lead: t(
-    'モーションセンサ値、歩容解析、足部の指標、デバイス制御。すべて JavaScript の関数として扱えます。',
+    'モーションセンサー値、歩容解析、足部の指標、デバイス制御。すべて JavaScript の関数として扱えます。',
     'Motion sensor values, gait analysis, foot metrics and device control: all available as JavaScript functions.'
   ),
   head: ['CATEGORY', 'VALUES', 'CALLBACK / METHOD', 'NOTIFICATION'],
   rows: [
-    [t('モーションセンサ値', 'Motion sensor values'), t('加速度（G）', 'Acceleration (G)'), 'gotConvertedAcc', 'SENSOR_VALUES'],
+    [t('モーションセンサー値', 'Motion sensor values'), t('加速度（G）', 'Acceleration (G)'), 'gotConvertedAcc', 'SENSOR_VALUES'],
     [null, t('角速度（deg/s）', 'Angular velocity (deg/s)'), 'gotConvertedGyro', 'SENSOR_VALUES'],
     [null, t('クォータニオン・オイラー角', 'Quaternion, Euler angles'), 'gotQuat · gotEuler', 'SENSOR_VALUES'],
     [t('歩容解析', 'Gait analysis'), t('歩数・歩行/走行の種別・方向・距離・立脚/遊脚時間', 'Steps, walk/run type, direction, distance, stance/swing duration'), 'gotGait', 'STEP_ANALYSIS'],
     [t('足部の指標', 'Foot metrics'), t('ストライド・プロネーション', 'Stride, pronation'), 'gotStride · gotPronation', 'STEP_ANALYSIS'],
     [null, t('着地衝撃・接地角', 'Landing impact, foot angle'), 'gotLandingImpact · gotFootAngle', 'STEP_ANALYSIS'],
-    [t('デバイス制御', 'Device control'), t('LED・装着位置・センサリセット・デバイス情報', 'LED, mount position, sensor reset, device information'), 'setLED · setMountPosition · getDeviceInformation', null],
+    [t('デバイス制御', 'Device control'), t('LED・装着位置・センサーリセット・デバイス情報', 'LED, mount position, sensor reset, device information'), 'setLED · setMountPosition · getDeviceInformation', null],
   ],
   anytime: t('いつでも', 'Any time'),
   note: t(
-    'センサ値と歩容解析の両方がほしいときは、begin() に <code>STEP_ANALYSIS_AND_SENSOR_VALUES</code> を指定します。',
+    'センサー値と歩容解析の両方がほしいときは、begin() に <code>STEP_ANALYSIS_AND_SENSOR_VALUES</code> を指定します。',
     'Need both sensor values and gait analysis? Pass <code>STEP_ANALYSIS_AND_SENSOR_VALUES</code> to begin().'
   ),
 };
 
 const quickstart = {
   eyebrow: 'QUICK START',
-  title: t('3分で、最初の接続。', 'Your first connection in 3 minutes.'),
+  title: t('3分で、接続を試す。', 'Try connecting in 3 minutes.'),
   steps: [
-    [t('コードを貼る', 'Paste the code'), t('右のコードを index.html として保存します。読み込みは CDN から。', 'Save the code on the right as index.html. The library loads from the CDN.')],
+    [t('コードを保存する', 'Save the code'), t('右の DOWNLOAD で index.html を保存します。読み込みは CDN から。', 'Press DOWNLOAD to save index.html. The library loads from the CDN.')],
     [t('Chrome か Edge で開く', 'Open it in Chrome or Edge'), t('Connect ORPHE を押して、一覧から自分の CORE を選びます。', 'Press Connect ORPHE and pick your CORE from the list.')],
-    [t('LED が光れば成功', 'The LED lights up'), t('接続できました。次はコールバックを足して、センサ値を受け取ります。', 'You are connected. Next, add a callback and receive sensor values.')],
+    [t('LED が光れば成功', 'The LED lights up'), t('接続できました。次はコールバックを足して、センサー値を受け取ります。', 'You are connected. Next, add a callback and receive sensor values.')],
   ],
   p5: t('p5.js ですぐ試す', 'Try the p5.js starter'),
   vscode: t('VSCode で始める', 'Start with VSCode'),
   led: t('LED 制御を試す', 'Try LED control'),
   ledComment: t('// LED を点灯', '// turn the LED on'),
   copy: 'COPY',
+  download: 'DOWNLOAD',
   copied: 'COPIED',
   cdnLabel: 'CDN LINKS',
   toolkitNote: t('接続 UI・デバイス操作・設定まわりのツールキット', 'Toolkit for connection UI, device controls and settings'),
   firstCheck: 'FIRST CHECK',
   ledTitle: t('最初の確認は、LED で。', 'Check the connection with the LED.'),
   ledBody: t(
-    '接続できたらフルカラー LED を点滅させて、そのままセンサ値の取得へ進めます。',
+    '接続できたらフルカラー LED を点滅させて、そのままセンサー値の取得へ進めます。',
     'Once connected, blink the full-color LED, then go straight on to reading sensor values.'
   ),
   ledAlt: t('フルカラー LED が点滅している ORPHE CORE', 'ORPHE CORE with its full-color LED blinking'),
@@ -226,7 +240,7 @@ const lanes = {
       ],
     },
     {
-      title: t('お手本から学びたい', 'I want to learn from working code'),
+      title: t('実装例から学びたい', 'I want to learn from working code'),
       sub: t('動くコードを読んで、改造する。', 'Read code that runs, then remix it.'),
       items: [
         { name: 'Examples', local: 'examples/', gc: 'click-path-examples-catalog', body: t('ゲーム、センサービューア、歩容解析、ガイド、スターターを目的別に探します。', 'Browse games, sensor viewers, gait analysis, guides and starters by purpose.') },
@@ -238,7 +252,7 @@ const lanes = {
 
 const audience = {
   eyebrow: "WHO IT'S FOR",
-  title: t('つくる人、学ぶ人、<br>調べる人へ。', 'For people who build,<br>learn and investigate.'),
+  title: t('様々な方が利用できます。', 'For people who build,<br>learn and investigate.'),
   cards: [
     {
       label: 'DEVELOPERS',
@@ -269,7 +283,7 @@ const th = (name) => `examples/_thumbnails/${name}`;
 
 const examples = {
   eyebrow: 'EXAMPLES',
-  title: t('動かして、コードを読む。<br>30以上の Examples。', 'Run it, then read the code.<br>30+ examples.'),
+  title: t('活用のヒントに。<br>30以上の Examples。', 'Ideas to build on.<br>30+ examples.'),
   all: t('すべての Example を目的別に探す', 'Browse all examples by purpose'),
   demo: 'DEMO',
   source: 'SOURCE',
@@ -283,7 +297,11 @@ const examples = {
       'Examples that turn walking, running and foot motion into track events, versus games, graphics and sound.'
     ),
     items: [
-      ex('GAME-SUPER-HURDLE', th('super-hurdle.png'), t('SUPER VIRTUAL HURDLE', 'SUPER VIRTUAL HURDLE'), 'VIRTUAL SPORTS', t('夜のスタジアムを走る110mハードル。VS、スタミナ配分、走りの分析つき。', '110 m hurdles in a stadium at night, with VS mode, stamina pacing and run analysis.'), { gc: 'click-example-game-super-hurdle' }),
+      ex('GAME-SUPER-HURDLE', th('super-hurdle.png'), t('SUPER VIRTUAL HURDLE', 'SUPER VIRTUAL HURDLE'), 'VIRTUAL SPORTS', t('夜のスタジアムを走る110mハードル。VS、スタミナ配分、走りの分析つき。', '110m hurdles in a stadium at night, with VS mode, stamina pacing and run analysis.'), { gc: 'click-example-game-super-hurdle' }),
+      ex('GAME-SUPER-START', th('super-start.png'), t('SUPER VIRTUAL START', 'SUPER VIRTUAL START'), 'VIRTUAL SPORTS · 1 CORE', t('号砲リアクション。CORE を手に持って「SET」で止まり、号砲の瞬間に動かします。0.100秒より速いとフライング。', 'Starting-gun reaction: hold a CORE still on "SET" and move the instant the gun fires. Faster than 0.100 s is a false start.'), { gc: 'click-example-game-super-start' }),
+      ex('GAME-SUPER-RELAY', th('super-relay.png'), t('SUPER VIRTUAL RELAY', 'SUPER VIRTUAL RELAY'), 'VIRTUAL SPORTS · 1 CORE', t('CORE 1個がバトンの 4×100m リレー。走る区間は全力で振り、受け渡しではぴたりと止めます。1〜4人。', 'A 4×100 m relay with one CORE as the baton: shake it flat out, then hold it still to hand it on. 1–4 players.'), { gc: 'click-example-game-super-relay' }),
+      ex('GAME-SUPER-ADVENTURE', th('super-adventure.png'), t('SUPER VIRTUAL ADVENTURE', 'SUPER VIRTUAL ADVENTURE'), 'ACTION · FIRST PERSON', t('自分の目線で走る横スクロールアクション。足ぶみで走り、つま先を上げてジャンプ。ORPHE INSOLE 対応。', 'A first-person side-scroller: stamp your feet to run, lift your toes to jump. Works with ORPHE INSOLE.'), { gc: 'click-example-game-super-adventure' }),
+      ex('GAME-SUPER-JUMP', th('super-jump.png'), t('SUPER VIRTUAL JUMP', 'SUPER VIRTUAL JUMP'), 'VIRTUAL SPORTS · REAL JUMP', t('走り幅跳びと三段跳び。足ぶみで助走し、踏み切りでその場で本当に跳びます。高く跳ぶほど遠くへ。', 'Long jump and triple jump: stamp your feet for the run-up, then really jump on the spot. The higher you jump, the farther you fly.'), { gc: 'click-example-game-super-jump' }),
       ex('GAME-HURDLE', th('hurdle-110m.png'), t('110m ハードル走', '110m Hurdles'), 'VIRTUAL SPORTS · 2 CORES', t('Gait Analysis と足の動きで走る、Virtual Sports の代表 Example です。', 'The signature Virtual Sports example: run with gait analysis and foot motion.'), { gc: 'click-example-game-hurdle' }),
       ex('GAME-SUPER-PINGPONG', th('super-pingpong.png'), t('SUPER PINGPONG', 'SUPER PINGPONG'), 'CREATIVE', t('足首・太ももの運動で遊ぶ3Dの温泉卓球。キャラクター選択と動きの分析レポート付き。', '3D hot-spring ping-pong played with ankle and thigh exercises, with selectable characters and a movement report.'), { gc: 'click-example-game-super-pingpong' }),
       ex('GAME-UDON', th('udon.png'), t('UDON', 'UDON'), 'CREATIVE', t('足踏みでうどんをこねるゲーム。', 'Knead udon dough by stamping your feet.'), { gc: 'click-example-game-udon' }),
@@ -328,8 +346,8 @@ const examples = {
     id: 'starter-templates',
     heading: 'STARTER TEMPLATES',
     lead: t(
-      '1つのデータ型や通知モードを小さく試すための最小サンプルです。コピーして自分のアプリの出発点に。',
-      'Minimal samples for trying one data type or notification mode at a time. Copy one as the starting point of your own app.'
+      '1つのデータ型や通知モードを小さく試すための最小サンプルです。',
+      'Minimal samples for trying one data type or notification mode at a time.'
     ),
     // [file, thumbnail, name, description, p5 sketch id, hasSource]
     items: [
@@ -379,10 +397,10 @@ const examples = {
 
 const workshop = {
   eyebrow: 'ORPHE CORE WORKSHOP ON YOUTUBE',
-  title: t('見ながら、一緒に作れる。<br>全7本の動画ワークショップ。', 'Watch and build along.<br>A 7-part video workshop.'),
+  title: t('見ながら、一緒に作れる。<br>全9本の動画ワークショップ。', 'Watch and build along.<br>A 9-part video workshop.'),
   lead: t(
-    'ORPHE CORE 3.0 と ORPHE-CORE.js で、モーションセンサを使った IoT プログラミングを進める動画シリーズです。PC への最初の接続から、ChatGPT と作るシューティングゲーム、FFT による周波数解析まで。画面を見ながら同じコードを書いていけます。',
-    'A video series on IoT programming with a motion sensor, using ORPHE CORE 3.0 and ORPHE-CORE.js. From the first connection to your PC, to a shooting game built with ChatGPT, to frequency analysis with FFT. Follow the screen and write the same code. (Videos are in Japanese.)'
+    'ORPHE CORE 3.0 と ORPHE-CORE.js で、モーションセンサーを使った IoT プログラミングを進める動画シリーズです。PC への最初の接続から、ChatGPT と作るシューティングゲーム、FFT による周波数解析までを扱っています。',
+    'A video series on IoT programming with a motion sensor, using ORPHE CORE 3.0 and ORPHE-CORE.js. It covers everything from the first connection to your PC, to a shooting game built with ChatGPT, to frequency analysis with FFT. (Videos are in Japanese.)'
   ),
   startHere: 'START HERE',
   featuredNote: t('まずはここから。p5.js Web Editor を使って、最初の接続まで。', 'Start here: your first connection, using the p5.js Web Editor.'),
@@ -392,7 +410,7 @@ const workshop = {
   ),
   playlistCta: t('YouTube で再生リストを見る', 'Watch the playlist on YouTube'),
   playlistHead: 'PLAYLIST',
-  playlistMeta: t('7 VIDEOS · 約2時間50分', '7 VIDEOS · APPROX. 2 H 50 MIN'),
+  playlistMeta: t('9 VIDEOS · 約3時間45分', '9 VIDEOS · APPROX. 3 H 45 MIN'),
   watch: t('YouTube で再生', 'Play on YouTube'),
   // [YouTube video id, episode label, length, title]
   episodes: [
@@ -402,16 +420,12 @@ const workshop = {
     ['xZ0asvhgsaI', 'EP 04', '20 MIN', t('ChatGPT と一緒にシューティングゲームを作ろう！', 'Build a shooting game with ChatGPT')],
     ['A46HOM9F8cs', 'EP 05', '32 MIN', t('ORPHE CORE で移動距離を測ろう！', 'Measure travel distance with ORPHE CORE')],
     ['0S6JK9YBSWg', 'EP 06', '26 MIN', t('フーリエ変換を基本から学ぼう', 'Learn the Fourier transform from the basics')],
+    ['QZf1BP99_b0', 'EP 07', '33 MIN', t('フーリエ変換を ORPHE CORE で実装しよう', 'Implement the Fourier transform with ORPHE CORE')],
+    ['Tz9xtM9e-UA', 'EP 08', '21 MIN', t('DFT 離散フーリエ変換を実装しよう', 'Implement the DFT (discrete Fourier transform)')],
     ['vh9gOQ_eYfM', 'EP 09', '29 MIN', t('p5.js と ORPHE-CORE.js で FFT による周波数解析を実装する！', 'Implement FFT frequency analysis with p5.js and ORPHE-CORE.js')],
   ],
   ytList: YT_LIST,
   cards: {
-    material: {
-      tag: 'WORKSHOP · DFT / FFT',
-      title: 'ORPHE CORE WS #7 / #8',
-      body: t('YouTube の ORPHE CORE WS で扱った、フーリエ解析・DFT/FFT の教材です。', 'Materials on Fourier analysis and DFT/FFT covered in the ORPHE CORE WS on YouTube.'),
-      alt: t('DFT Workshop：センサーデータを周波数解析で学ぶ', 'DFT Workshop: learning frequency analysis with sensor data'),
-    },
     gallery: {
       tag: 'EDUCATION · STUDENT WORKS',
       title: 'TMU 2025 Workshop Gallery',
@@ -421,7 +435,7 @@ const workshop = {
     tutorial: {
       tag: 'TUTORIAL',
       title: 'ORPHE-CORE.js Tutorial',
-      body: t('手順を追って学習できる Tutorial ページを公開しています。楽しんでください！', 'A step-by-step tutorial page is available. Enjoy!'),
+      body: t('手順を追って学習できる Tutorial ページを公開しています。', 'A step-by-step tutorial page is available.'),
     },
   },
 };
@@ -442,11 +456,11 @@ const closing = {
   eyebrow: 'GET STARTED',
   title: t('まずは、LED を光らせよう。', 'First, light up the LED.'),
   compat: t(
-    'Web Bluetooth を使うため、Chrome や Edge などの Chromium 系ブラウザで動作します。Safari と Firefox では動作しません。iOS では Bluefy などの Web BLE 対応ブラウザをご利用ください。',
-    'ORPHE-CORE.js uses Web Bluetooth, so it runs on Chromium-based browsers such as Chrome and Edge. It does not work on Safari or Firefox. On iOS, use a Web BLE capable browser such as Bluefy.'
+    'Web Bluetooth を使うため、Chrome や Edge などの Chromium 系ブラウザで動作します。Safari と Firefox では動作しません。iOS では Bluefy などの Web Bluetooth 対応ブラウザをご利用ください。',
+    'ORPHE-CORE.js uses Web Bluetooth, so it runs on Chromium-based browsers such as Chrome and Edge. It does not work on Safari or Firefox. On iOS, use a Web Bluetooth-capable browser such as Bluefy.'
   ),
 };
 
 module.exports = {
-  links, nav, hero, topLinks, stats, hardware, how, data, quickstart, lanes, audience, examples, workshop, api, closing,
+  links, deprecation, nav, hero, topLinks, stats, hardware, how, data, quickstart, lanes, audience, examples, workshop, api, closing,
 };

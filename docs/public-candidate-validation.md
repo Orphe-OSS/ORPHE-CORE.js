@@ -12,7 +12,7 @@ validation" as a public badge in the examples gallery.
 - `public`: 42 entries
 - `public-candidate`: 1 entry
 
-`GAME-MARIO`, `GAME-SHOOTING2`, `GAME-PK`, `GAME-SHOOTING`, and
+`GAME-SHOOTING2`, `GAME-PK`, `GAME-SHOOTING`, and
 `CORE_TIME_SYNC` were promoted to `public` after owner real-device checks.
 `WORKSHOP_07` and `ws/tmu2025` were promoted as public workshop / educational
 reference entries after owner placement decisions. `GAME-SPRINT-100M-VS` and

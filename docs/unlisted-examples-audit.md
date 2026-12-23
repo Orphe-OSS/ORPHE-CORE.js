@@ -19,7 +19,6 @@ promotion queue without adding unvalidated work to the landing page.
 | Path | Classification | Public value | Main work before promotion |
 | --- | --- | --- | --- |
 | `examples/CORE_TIME_SYNC/` | `promote-after-fix` + `needs-real-device-validation` | Useful utility for timestamp/time-sync workflows. | Add README, title/heading, explain device time behavior, validate with one device. |
-| `examples/GAME-MARIO/` | `promote-after-fix` + `needs-real-device-validation` | Recognizable playable game using foot motion. | Resolve stale helper code references, playtest, improve README with controls. |
 | `examples/GAME-PK/` | `promote-after-fix` | Playable public candidate. | Move or prune internal debug docs before LP promotion. |
 | `examples/GAME-RHYTHM/` | `needs-rewrite` | Rhythm interaction idea is useful. | Uses bundled old SDK/assets; needs modernization before promotion. |
 | `examples/GAME-SHOOTING/` | `promote-after-fix` + `needs-real-device-validation` | Simple shooting game, good creative example candidate. | Playtest, README/play instructions, confirm CoreToolkit flow. |
@@ -39,9 +38,8 @@ promotion queue without adding unvalidated work to the landing page.
 
 1. `CORE_TIME_SYNC`: README + title/heading only.
 2. `GAME-SHOOTING`: README/play instructions only.
-3. `GAME-MARIO`: README/play instructions + stale helper audit, no logic change.
-4. `apps/ORPHE-TERMINAL`: README expansion.
-5. Virtual Sports family: documentation-only map of HURDLE / SPRINT variants before any rename.
+3. `apps/ORPHE-TERMINAL`: README expansion.
+4. Virtual Sports family: documentation-only map of HURDLE / SPRINT variants before any rename.
 
 ## Do not promote yet
 

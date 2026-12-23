@@ -167,7 +167,6 @@ Concrete issues found by static path checks:
 
 | Path | Issue | Suggested fix |
 | --- | --- | --- |
-| `examples/GAME-MARIO/test.html` | `../js/ORPHE-CORE.js` points to a non-existing path from this directory. | Use `../../js/ORPHE-CORE.js` or CDN. |
 | `examples/GAME-PINGPONG/test.html` | `../js/ORPHE-CORE.js` points to a non-existing path from this directory. | Use `../../js/ORPHE-CORE.js` or CDN. |
 | `examples/GAME-SHOOTING/test.html` | `../js/ORPHE-CORE.js` points to a non-existing path from this directory. | Use `../../js/ORPHE-CORE.js` or CDN. |
 
@@ -179,7 +178,7 @@ These should be grouped in the catalog instead of being presented as unrelated e
 | --- | --- | --- |
 | Virtual sports | `GAME-HURDLE`, `GAME-HURDLE-VS`, `GAME-HURDLE-VS-advance`, `GAME-HURDLE-2D-VS`, `GAME-HURDLE-400M-VS`, `GAME-SPRINT-100M-VS` | Keep `GAME-HURDLE` as the public representative, then promote distinct sprint / hurdle variants after validation. |
 | Shooting games | `GAME-SHOOTING`, `GAME-SHOOTING2` | Clarify 2D/3D or old/new relationship. |
-| Action games | `GAME-MARIO`, `GAME-PK` | Keep if input mappings are documented. |
+| Action games | `GAME-PK` | Keep if input mappings are documented. |
 | Sensor viewers | `VIEW`, `VISUALIZE`, `CORE_TIME_SYNC`, starter templates | Separate beginner, debugging, and research uses. |
 | Workshop archives | `ws/tmu2022`, `ws/tmu2025`, `WORKSHOP_07` | Keep as workshop/archive material, not first-run examples. `WORKSHOP_07` and `ws/tmu2025` are linked from the LP workshop section. |
 

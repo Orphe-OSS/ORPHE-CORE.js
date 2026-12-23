@@ -215,7 +215,7 @@ Do not implement these until the existing catalog is stable. Use this list to ch
 Promote in batches of 3-5:
 
 1. `DTW`, `CORE_TIME_SYNC`, `SENSOR-CALIBRATION`
-2. `GAME-PK`, `GAME-MARIO`, `GAME-SHOOTING`, `GAME-SHOOTING2`
+2. `GAME-PK`, `GAME-SHOOTING`, `GAME-SHOOTING2`
 3. `WORKSHOP_07`, `ws/tmu2025`, `apps/ORPHE-TERMINAL`
 
 Each promotion should include:

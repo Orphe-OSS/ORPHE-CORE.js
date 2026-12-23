@@ -111,7 +111,7 @@ URL: `/examples/FOOT ANGLE/` (※ディレクトリ名にスペースがある�
 
 ---
 
-## 4. GAME-PINGPONG / GAME-MARIO の動作確認
+## 4. GAME-PINGPONG の動作確認
 
 修正の主目的: `connectedDevices === 3` (永久に成立しない) を `=== 4` に。PINGPONG は通知タイプも修正。
 
@@ -127,21 +127,9 @@ URL: `/examples/FOOT ANGLE/` (※ディレクトリ名にスペースがある�
 - [X] パドルが足の向きに反応する
 - [ ] Console エラーが無い
 
-### 4-B. GAME-MARIO `/examples/GAME-MARIO/`
-
-1. CoreToolkit のスイッチを 2 つとも ON
-2. **`mystart()` が呼ばれてゲーム開始** ← 修正の主目的
-3. 歩行検知でマリオが動く
-
-### チェックリスト (MARIO)
-
-- [X] 接続後にゲームが開始する
-- [X] 歩いたらキャラクタが動く
-- [ ] Console エラーが無い
-
 > **トラブルシュート**: もし `=== 4` でも動かない場合、SDK の onConnect 発火タイミングが想定と異なる可能性。Console で `connectedDevices` の値を観察 (各 onConnect 発火点に `console.log(connectedDevices)` を追加) して実際の最大値を確認。
 
-### 4-C. SUPER PINGPONG「湯けむりピンポン」 `/examples/GAME-SUPER-PINGPONG/`
+### 4-B. SUPER PINGPONG「湯けむりピンポン」 `/examples/GAME-SUPER-PINGPONG/`
 
 GAME-PINGPONG をもとに three.js で作った別 example。CoreToolkit の接続処理 (`SENSOR_VALUES`、CORE 2 台) は 4-A と同じだが、
 データの使い方が変わった: `gotQuat` のクォータニオンから「センサーから見た重力の向き」を求め、

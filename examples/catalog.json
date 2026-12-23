@@ -827,33 +827,6 @@
       "public_navigation": "hidden"
     },
     {
-      "id": "game-mario",
-      "title": "2D Action Game",
-      "path": "examples/GAME-MARIO/",
-      "type": "web-app",
-      "status": "public",
-      "audience": ["game-player"],
-      "value": "Playable 2D action game controlled by one ORPHE CORE.",
-      "topics": ["game", "action"],
-      "data": ["acc", "euler"],
-      "devices": 1,
-      "validation": ["real-device-validated"],
-      "issues": ["test.html broken local SDK path was fixed in PR #40"],
-      "category": "playable-app",
-      "difficulty": "intermediate",
-      "featured": false,
-      "thumbnail": "examples/_thumbnails/game-mario.png",
-      "sort_order": 320,
-      "links": {
-        "demo": "examples/GAME-MARIO/index.html",
-        "source": "examples/GAME-MARIO/"
-      },
-      "requires_device": true,
-      "device_count": 1,
-      "needs_real_device_validation": false,
-      "public_navigation": "listed"
-    },
-    {
       "id": "game-pk",
       "title": "Penalty Kick Game",
       "path": "examples/GAME-PK/",
@@ -1530,12 +1503,6 @@
     }
   ],
   "needs_fix": [
-    {
-      "path": "examples/GAME-MARIO/test.html",
-      "issue": "References ../js/ORPHE-CORE.js from a nested example directory.",
-      "suggested_fix": "Use ../../js/ORPHE-CORE.js or the CDN script.",
-      "resolution": "fixed (PR #40 merged; file now loads ../../js/ORPHE-CORE.js — re-checked 2026-10-09)"
-    },
     {
       "path": "examples/GAME-PINGPONG/test.html",
       "issue": "References ../js/ORPHE-CORE.js from a nested example directory.",

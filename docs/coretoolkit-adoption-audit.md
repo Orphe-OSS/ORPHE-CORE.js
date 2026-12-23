@@ -45,7 +45,7 @@ Do not convert every example to CoreToolkit.
 
 1. PoC: `examples/VISUALIZE/`
 2. If successful: `examples/VIEW/`
-3. Then evaluate app-like non-indexed candidates such as `GAME-MARIO` and
+3. Then evaluate app-like non-indexed candidates such as
    `GAME-SHOOTING`, one PR per example.
 4. Do not convert starter templates.
 
@@ -54,8 +54,6 @@ Do not convert every example to CoreToolkit.
 - `examples/GAME-PINGPONG/scripts.js` still contains `ANALYSIS`, while
   `index.html` uses `STEP_ANALYSIS_AND_SENSOR_VALUES`. Treat as stale helper
   cleanup, not CoreToolkit migration.
-- `examples/GAME-MARIO/scripts.js` similarly contains legacy `ANALYSIS`; check
-  whether it is loaded before editing.
 - `examples/VISUALIZE/README.md` still says RAW even though the page uses
   `SENSOR_VALUES`.
 - Workshop archives contain old `RAW`/`ANALYSIS` patterns and bundled SDK
